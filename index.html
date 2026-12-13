@@ -9,7 +9,7 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Discover the wildlife and heritage of Giza Zoo.">
+          content="Discover Giza Zoo beyond the gates. Explore extraordinary wildlife, natural habitats and Egypt's living heritage.">
 
     <meta name="theme-color" content="#263B24">
 
@@ -17,8 +17,12 @@
 
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
 
     <script src="js/navigation.js" defer></script>
+    <script src="js/home.js" defer></script>
+    <script src="js/footer.js" defer></script>
 </head>
 
 <body>
@@ -34,46 +38,882 @@
 
     <main id="main-content" tabindex="-1">
 
+        <section class="home-hero"
+                 id="home"
+                 aria-labelledby="hero-title">
 
-        <section class="section section-dark"
-                 style="min-height: 100svh;
-                        display: flex;
-                        align-items: center;">
+            <img class="hero-background"
+                 src="assets/images/home-hero.webp"
+                 alt=""
+                 fetchpriority="high">
 
-            <div class="container">
+            <div class="hero-heading">
 
-                <p class="eyebrow"
-                   data-en="Giza Zoo"
-                   data-ar="حديقة حيوان الجيزة">
-                    Giza Zoo
+                <p class="hero-kicker"
+                   data-en="EST. 1891 / GIZA, EGYPT"
+                   data-ar="تأسست عام ١٨٩١ / الجيزة، مصر">
+                    EST. 1891 / GIZA, EGYPT
                 </p>
 
-                <h1 data-en="Wild by nature."
-                    data-ar="برية بطبيعتها.">
-                    Wild by nature.
+                <h1 class="hero-title" id="hero-title">
+
+                    <span data-en="WILD BY"
+                          data-ar="برية">
+                        WILD BY
+                    </span>
+
+                    <span data-en="NATURE."
+                          data-ar="بطبيعتها.">
+                        NATURE.
+                    </span>
+
                 </h1>
 
             </div>
 
-        </section>
+            <div class="hero-collage" aria-hidden="true">
+    <img class="hero-polaroids"
+         src="assets/images/hero-polaroids.png"
+         alt="">
+</div>
 
+            <a class="hero-badge"
+               href="experiences.html"
+               aria-label="Explore virtual experiences"
+               data-label-en="Explore virtual experiences"
+               data-label-ar="استكشف التجارب الافتراضية">
 
-        <section class="section section-canvas"
-                 style="min-height: 100svh;">
+                <strong>360</strong>
 
-            <div class="container">
+                <span data-en="EXPLORE"
+                      data-ar="استكشف">
+                    EXPLORE
+                </span>
 
-                <h2 data-en="Discover the wild."
-                    data-ar="اكتشف الحياة البرية.">
-                    Discover the wild.
-                </h2>
+            </a>
+
+            <p class="hero-description">
+
+                <span data-en="A living world. A new perspective."
+                      data-ar="عالم ينبض بالحياة. برؤية جديدة.">
+                    A living world. A new perspective.
+                </span>
+
+                <span data-en="Discover Giza Zoo beyond the gates."
+                      data-ar="اكتشف حديقة حيوان الجيزة خارج حدودها.">
+                    Discover Giza Zoo beyond the gates.
+                </span>
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a class="hero-button hero-button-primary"
+                   href="habitats.html">
+
+                    <span data-en="Explore the Wild"
+                          data-ar="استكشف الحياة البرية">
+                        Explore the Wild
+                    </span>
+
+                </a>
+
+                <a class="hero-button hero-button-outline"
+                   href="experiences.html">
+
+                    <span data-en="Enter Virtual Zoo"
+                          data-ar="الحديقة الافتراضية">
+                        Enter Virtual Zoo
+                    </span>
+
+                </a>
 
             </div>
 
+            <a class="hero-scroll" href="#legacy">
+
+                <span data-en="SCROLL TO DISCOVER"
+                      data-ar="مرر لاكتشاف المزيد">
+                    SCROLL TO DISCOVER
+                </span>
+
+            </a>
+
         </section>
 
-    </main>
+        <section class="home-legacy"
+                 id="legacy"
+                 aria-labelledby="legacy-title">
+
+            <div class="legacy-line" aria-hidden="true"></div>
+
+            <p class="legacy-kicker"
+               data-en="01 / ROOTED IN HISTORY"
+               data-ar="٠١ / جذور في التاريخ">
+                01 / ROOTED IN HISTORY
+            </p>
+
+            <p class="legacy-year">1891.</p>
+
+            <p class="legacy-year-caption"
+               data-en="OVER A CENTURY OF WONDER"
+               data-ar="أكثر من قرن من الروعة">
+                OVER A CENTURY OF WONDER
+            </p>
+
+            <figure class="legacy-photo legacy-photo-left">
+
+                <img src="assets/images/image-8.webp"
+                     alt="Historical imagery of Giza Zoo"
+                     loading="lazy">
+
+            </figure>
+
+            <figure class="legacy-polaroid">
+
+                <img src="assets/images/image-9.webp"
+                     alt="A glimpse into Giza Zoo's heritage"
+                     loading="lazy">
+
+            </figure>
+
+            <figure class="legacy-photo legacy-photo-right">
+
+                <img src="assets/images/image-7.webp"
+                     alt="Giza Zoo historical architecture"
+                     loading="lazy">
+
+            </figure>
+
+            <h2 class="legacy-title" id="legacy-title">
+
+                <span data-en="A LEGACY"
+                      data-ar="إرث">
+                    A LEGACY
+                </span>
+
+                <span data-en="REBORN."
+                      data-ar="يتجدد.">
+                    REBORN.
+                </span>
+
+            </h2>
+
+            <p class="legacy-archive-caption"
+               data-en="From the archives - Giza Zoo"
+               data-ar="من الأرشيف - حديقة حيوان الجيزة">
+                From the archives - Giza Zoo
+            </p>
+
+            <div class="legacy-description">
+
+                <p data-en="More than a zoo. A living piece of Egypt’s history, reimagined for a new generation."
+                   data-ar="أكثر من مجرد حديقة حيوان. جزء حي من تاريخ مصر، برؤية جديدة لجيل جديد.">
+                    More than a zoo. A living piece of Egypt’s history, reimagined for a new generation.
+                </p>
+
+                <p data-en="Where heritage meets discovery, and the wild is closer than ever before."
+                   data-ar="حيث يلتقي التراث بالاكتشاف، وتصبح الحياة البرية أقرب من أي وقت مضى.">
+                    Where heritage meets discovery, and the wild is closer than ever before.
+                </p>
+
+            </div>
+
+            <a class="legacy-button" href="legacy.html">
+
+                <span data-en="Discover Our Story"
+                      data-ar="اكتشف قصتنا">
+                    Discover Our Story
+                </span>
+
+            </a>
+
+        </section>
+
+
+        <section class="home-habitats" id="habitats">
+
+    <div class="habitat-container">
+
+        <p class="home-section-kicker"
+           data-en="02 / WORLDS WITHIN OUR WORLD"
+           data-ar="٠٢ / عوالم داخل عالمنا">
+            02 / WORLDS WITHIN OUR WORLD
+        </p>
+
+        <h2 class="home-section-title"
+            data-en="EXPLORE THE HABITATS."
+            data-ar="استكشف الموائل الطبيعية.">
+            EXPLORE THE HABITATS.
+        </h2>
+
+        <div class="habitat-gallery">
+
+            <button class="habitat-panel is-active"
+                    data-habitat="0"
+                    aria-label="Savannah"
+                    aria-pressed="true">
+                <img src="assets/images/image-16.webp"
+                     alt="African savannah"
+                     loading="lazy">
+            </button>
+
+            <button class="habitat-panel"
+                    data-habitat="1"
+                    aria-label="Amazonia"
+                    aria-pressed="false">
+                <img src="assets/images/image-12.webp"
+                     alt="Amazon rainforest"
+                     loading="lazy">
+            </button>
+
+            <button class="habitat-panel"
+                    data-habitat="2"
+                    aria-label="Wetlands"
+                    aria-pressed="false">
+                <img src="assets/images/image-11.webp"
+                     alt="Wetland habitat"
+                     loading="lazy">
+            </button>
+
+            <button class="habitat-panel"
+                    data-habitat="3"
+                    aria-label="Wild Egypt"
+                    aria-pressed="false">
+                <img src="assets/images/image-13.webp"
+                     alt="Egyptian desert habitat"
+                     loading="lazy">
+            </button>
+
+        </div>
+
+        <div class="habitat-information" aria-live="polite">
+
+            <p class="habitat-index"
+               id="habitat-index">
+                01 / 04 - The Golden Grasslands
+            </p>
+
+            <div class="habitat-information-row">
+
+                <a class="habitat-name"
+                   id="habitat-name"
+                   href="habitats.html#savannah">
+                    SAVANNAH
+                </a>
+
+                <p class="habitat-description"
+                   id="habitat-description">
+                    Journey through open landscapes and discover the extraordinary wildlife that calls them home.
+                </p>
+
+                <div class="habitat-controls">
+
+                    <button class="habitat-arrow"
+                            id="habitat-prev"
+                            type="button"
+                            aria-label="Previous habitat"
+                            data-label-en="Previous habitat"
+                            data-label-ar="الموئل السابق">
+                        <img src="assets/icons/habitat-prev.svg"
+                             alt="">
+                    </button>
+
+                    <button class="habitat-arrow"
+                            id="habitat-next"
+                            type="button"
+                            aria-label="Next habitat"
+                            data-label-en="Next habitat"
+                            data-label-ar="الموئل التالي">
+                        <img src="assets/icons/habitat-next.svg"
+                             alt="">
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="habitat-progress">
+
+            <button class="habitat-tab is-active"
+                    data-habitat="0"
+                    aria-pressed="true">
+                <span data-en="SAVANNAH"
+                      data-ar="السافانا">
+                    SAVANNAH
+                </span>
+            </button>
+
+            <button class="habitat-tab"
+                    data-habitat="1"
+                    aria-pressed="false">
+                <span data-en="AMAZONIA"
+                      data-ar="الأمازون">
+                    AMAZONIA
+                </span>
+            </button>
+
+            <button class="habitat-tab"
+                    data-habitat="2"
+                    aria-pressed="false">
+                <span data-en="WETLANDS"
+                      data-ar="الأراضي الرطبة">
+                    WETLANDS
+                </span>
+            </button>
+
+            <button class="habitat-tab"
+                    data-habitat="3"
+                    aria-pressed="false">
+                <span data-en="WILD EGYPT"
+                      data-ar="براري مصر">
+                    WILD EGYPT
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+  
+<section class="home-animals" id="animals">
+
+    <div class="animals-landscape" aria-hidden="true"></div>
+
+    <div class="home-inner">
+
+        <p class="home-section-kicker"
+           data-en="03 / EXTRAORDINARY ENCOUNTERS"
+           data-ar="٠٣ / لقاءات استثنائية">
+            03 / EXTRAORDINARY ENCOUNTERS
+        </p>
+
+        <div class="animals-heading">
+
+            <h2 class="animals-title">
+                <span data-en="MEET THE"
+                      data-ar="تعرف على">
+                    MEET THE
+                </span>
+
+                <strong data-en="WILD."
+                        data-ar="البرية.">
+                    WILD.
+                </strong>
+            </h2>
+
+            <p class="animals-caption-one"
+               data-en="Extraordinary Species."
+               data-ar="كائنات استثنائية.">
+                Extraordinary Species.
+            </p>
+
+            <p class="animals-caption-two"
+               data-en="Stories Waiting To Be Discovered."
+               data-ar="حكايات تنتظر اكتشافها.">
+                Stories Waiting To Be Discovered.
+            </p>
+
+            <a class="hero-button hero-button-primary animals-cta"
+               href="experiences.html#field-guide"
+               data-en="Discover Wilderness"
+               data-ar="اكتشف الحياة البرية">
+                Discover Wilderness
+            </a>
+
+        </div>
+
+        <div class="animals-gallery">
+
+            <a class="animal-strip"
+               href="animals/lion.html">
+
+                <img src="assets/images/image-18.webp"
+                     alt="African lion"
+                     loading="lazy">
+
+                <div class="animal-strip-content">
+                    <span class="animal-number">01</span>
+
+                    <h3 data-en="LION"
+                        data-ar="الأسد">LION</h3>
+
+                    <p>Panthera leo</p>
+
+                    <span class="animal-strip-link"
+                          data-en="Meet the lion"
+                          data-ar="تعرف على الأسد">
+                        Meet the lion
+                    </span>
+                </div>
+
+            </a>
+
+            <a class="animal-strip"
+               href="animals/elephant.html">
+
+                <img src="assets/images/image-19.webp"
+                     alt="Asian elephant"
+                     loading="lazy">
+
+                <div class="animal-strip-content">
+                    <span class="animal-number">02</span>
+
+                    <h3 data-en="ELEPHANT"
+                        data-ar="الفيل">ELEPHANT</h3>
+
+                    <p>Elephas maximus</p>
+
+                    <span class="animal-strip-link"
+                          data-en="Meet the elephant"
+                          data-ar="تعرف على الفيل">
+                        Meet the elephant
+                    </span>
+                </div>
+
+            </a>
+
+            <a class="animal-strip"
+               href="animals/giraffe.html">
+
+                <img src="assets/images/image-20.webp"
+                     alt="Giraffe"
+                     loading="lazy">
+
+                <div class="animal-strip-content">
+                    <span class="animal-number">03</span>
+
+                    <h3 data-en="GIRAFFE"
+                        data-ar="الزرافة">GIRAFFE</h3>
+
+                    <p>Giraffa spp.</p>
+
+                    <span class="animal-strip-link"
+                          data-en="Meet the giraffe"
+                          data-ar="تعرف على الزرافة">
+                        Meet the giraffe
+                    </span>
+                </div>
+
+            </a>
+
+            <a class="animal-strip"
+               href="animals/tiger.html">
+
+                <img src="assets/images/image-21.webp"
+                     alt="Tiger"
+                     loading="lazy">
+
+                <div class="animal-strip-content">
+                    <span class="animal-number">04</span>
+
+                    <h3 data-en="TIGER"
+                        data-ar="النمر">TIGER</h3>
+
+                    <p>Panthera tigris</p>
+
+                    <span class="animal-strip-link"
+                          data-en="Meet the tiger"
+                          data-ar="تعرف على النمر">
+                        Meet the tiger
+                    </span>
+                </div>
+
+            </a>
+
+            <a class="animal-strip"
+               href="animals/zebra.html">
+
+                <img src="assets/images/image-22.webp"
+                     alt="Zebra"
+                     loading="lazy">
+
+                <div class="animal-strip-content">
+                    <span class="animal-number">05</span>
+
+                    <h3 data-en="ZEBRA"
+                        data-ar="الحمار الوحشي">ZEBRA</h3>
+
+                    <p>Equus quagga</p>
+
+                    <span class="animal-strip-link"
+                          data-en="Meet the zebra"
+                          data-ar="تعرف على الحمار الوحشي">
+                        Meet the zebra
+                    </span>
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="home-xr" id="experiences">
+
+    <div class="home-inner">
+
+        <div class="xr-introduction">
+
+            <p class="home-section-kicker"
+               data-en="04 / THE FUTURE OF EXPLORATION"
+               data-ar="٠٤ / مستقبل الاستكشاف">
+                04 / THE FUTURE OF EXPLORATION
+            </p>
+
+            <p data-en="Get closer than ever. No fences. No boundaries. Experience wildlife in an entirely new dimension through augmented and virtual reality."
+               data-ar="اقترب أكثر من أي وقت مضى. بلا أسوار أو حدود. اختبر الحياة البرية في بُعد جديد من خلال الواقع المعزز والواقع الافتراضي.">
+                Get closer than ever. No fences. No boundaries.
+                Experience wildlife in an entirely new dimension
+                through augmented and virtual reality.
+            </p>
+
+        </div>
+
+        <div class="xr-gallery">
+
+            <article class="xr-card xr-card-ar">
+
+                <div class="xr-card-image">
+                    <img src="assets/images/group-45.webp"
+                         alt="Augmented reality wildlife experience"
+                         loading="lazy">
+                </div>
+
+                <div class="xr-card-information">
+
+                    <p class="xr-card-index">01 / AR</p>
+
+                    <h3 data-en="AUGMENTED REALITY"
+                        data-ar="الواقع المعزز">
+                        AUGMENTED REALITY
+                    </h3>
+
+                    <p data-en="Bring the wild into your world."
+                       data-ar="اجلب الحياة البرية إلى عالمك.">
+                        Bring the wild into your world.
+                    </p>
+
+                    <a class="btn btn-primary"
+                       href="experiences.html#ar"
+                       data-en="Explore AR"
+                       data-ar="استكشف الواقع المعزز">
+                        Explore AR
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="xr-card xr-card-vr">
+
+                <div class="xr-card-image">
+                    <img src="assets/images/image-25.webp"
+                         alt="Virtual reality wildlife experience"
+                         loading="lazy">
+                </div>
+
+                <div class="xr-card-information">
+
+                    <p class="xr-card-index">02 / VR</p>
+
+                    <h3 data-en="VIRTUAL REALITY"
+                        data-ar="الواقع الافتراضي">
+                        VIRTUAL REALITY
+                    </h3>
+
+                    <p data-en="Step into worlds without boundaries."
+                       data-ar="ادخل عوالم بلا حدود.">
+                        Step into worlds without boundaries.
+                    </p>
+
+                    <a class="btn btn-primary"
+                       href="experiences.html#vr"
+                       data-en="Explore VR"
+                       data-ar="استكشف الواقع الافتراضي">
+                        Explore VR
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <h2 class="xr-title"
+            data-en="BEYOND REALITY."
+            data-ar="ما وراء الواقع.">
+            BEYOND REALITY.
+        </h2>
+
+    </div>
+
+</section>
+
+<section class="home-conservation" id="conservation">
+
+    <div class="conservation-collage">
+
+        <img src="assets/images/home-conservation-2.jpg"
+             alt="Wildlife in its natural environment"
+             loading="lazy">
+
+        <img src="assets/images/home-conservation-1.jpg"
+             alt="Wildlife conservation"
+             loading="lazy">
+
+        <h2 class="conservation-overlay-title">
+
+            <span data-en="PROTECT WHAT"
+                  data-ar="احمِ ما هو">
+                PROTECT WHAT
+            </span>
+
+            <span data-en="IS WILD."
+                  data-ar="بري.">
+                IS WILD.
+            </span>
+
+        </h2>
+
+    </div>
+
+    <div class="conservation-content">
+
+        <p class="home-section-kicker"
+           data-en="05 / A FUTURE WORTH PROTECTING"
+           data-ar="٠٥ / مستقبل يستحق الحماية">
+            05 / A FUTURE WORTH PROTECTING
+        </p>
+
+        <h2 class="conservation-title"
+            data-en="THE FUTURE IS IN OUR HANDS."
+            data-ar="المستقبل بين أيدينا.">
+            THE FUTURE IS IN OUR HANDS.
+        </h2>
+
+        <p class="conservation-description"
+           data-en="Every creature plays a role in the balance of our planet. Understanding wildlife is the first step towards protecting it. Together, we can preserve the extraordinary diversity of life for generations to come."
+           data-ar="لكل كائن دور في الحفاظ على توازن كوكبنا. فهم الحياة البرية هو الخطوة الأولى نحو حمايتها. معاً يمكننا الحفاظ على التنوع المذهل للحياة للأجيال القادمة.">
+            Every creature plays a role in the balance of our planet.
+            Understanding wildlife is the first step towards protecting it.
+            Together, we can preserve the extraordinary diversity of life
+            for generations to come.
+        </p>
+
+        <div class="conservation-accordion">
+
+            <details class="conservation-item">
+
+                <summary>
+                    <span class="accordion-number">01</span>
+
+                    <span data-en="Protecting Biodiversity"
+                          data-ar="حماية التنوع البيولوجي">
+                        Protecting Biodiversity
+                    </span>
+
+                    <span class="accordion-indicator"
+                          aria-hidden="true"></span>
+                </summary>
+
+                <div class="accordion-content">
+
+                    <p data-en="Protecting species and their habitats helps maintain healthy ecosystems and preserves the diversity of life on Earth."
+                       data-ar="تساعد حماية الأنواع وموائلها في الحفاظ على النظم البيئية الصحية وتنوع الحياة على الأرض.">
+                        Protecting species and their habitats helps
+                        maintain healthy ecosystems and preserves
+                        the diversity of life on Earth.
+                    </p>
+
+                    <a href="conservation.html#biodiversity"
+                       data-en="Learn more"
+                       data-ar="اعرف المزيد">
+                        Learn more
+                    </a>
+
+                </div>
+
+            </details>
+
+            <details class="conservation-item">
+
+                <summary>
+                    <span class="accordion-number">02</span>
+
+                    <span data-en="Preserving Natural Habitats"
+                          data-ar="الحفاظ على الموائل الطبيعية">
+                        Preserving Natural Habitats
+                    </span>
+
+                    <span class="accordion-indicator"
+                          aria-hidden="true"></span>
+                </summary>
+
+                <div class="accordion-content">
+
+                    <p data-en="Healthy forests, wetlands, grasslands and deserts provide wildlife with the space and resources it needs to survive."
+                       data-ar="توفر الغابات والأراضي الرطبة والمراعي والصحاري الصحية المساحات والموارد اللازمة لبقاء الحياة البرية.">
+                        Healthy forests, wetlands, grasslands and deserts
+                        provide wildlife with the space and resources
+                        it needs to survive.
+                    </p>
+
+                    <a href="conservation.html#habitats"
+                       data-en="Learn more"
+                       data-ar="اعرف المزيد">
+                        Learn more
+                    </a>
+
+                </div>
+
+            </details>
+
+            <details class="conservation-item">
+
+                <summary>
+                    <span class="accordion-number">03</span>
+
+                    <span data-en="Supporting Endangered Species"
+                          data-ar="دعم الأنواع المهددة بالانقراض">
+                        Supporting Endangered Species
+                    </span>
+
+                    <span class="accordion-indicator"
+                          aria-hidden="true"></span>
+                </summary>
+
+                <div class="accordion-content">
+
+                    <p data-en="Research, habitat protection and responsible conservation programmes can help threatened wildlife recover."
+                       data-ar="يمكن للبحث العلمي وحماية الموائل وبرامج الحفاظ المسؤولة أن تساعد الأنواع المهددة على التعافي.">
+                        Research, habitat protection and responsible
+                        conservation programmes can help threatened
+                        wildlife recover.
+                    </p>
+
+                    <a href="conservation.html#species"
+                       data-en="Learn more"
+                       data-ar="اعرف المزيد">
+                        Learn more
+                    </a>
+
+                </div>
+
+            </details>
+
+            <details class="conservation-item">
+
+                <summary>
+                    <span class="accordion-number">04</span>
+
+                    <span data-en="Making a Difference"
+                          data-ar="إحداث فرق">
+                        Making a Difference
+                    </span>
+
+                    <span class="accordion-indicator"
+                          aria-hidden="true"></span>
+                </summary>
+
+                <div class="accordion-content">
+
+                    <p data-en="Everyday choices matter. Reduce waste, respect wildlife and share what you learn about protecting the natural world."
+                       data-ar="اختياراتنا اليومية مهمة. قلل النفايات واحترم الحياة البرية وشارك ما تتعلمه عن حماية العالم الطبيعي.">
+                        Everyday choices matter. Reduce waste,
+                        respect wildlife and share what you learn
+                        about protecting the natural world.
+                    </p>
+
+                    <a href="conservation.html#take-action"
+                       data-en="Take action"
+                       data-ar="اتخذ خطوة">
+                        Take action
+                    </a>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="home-adventure" id="adventure">
+
+    <img class="adventure-background"
+         src="assets/images/image-29.webp"
+         alt=""
+         loading="lazy">
+
+    <div class="adventure-content">
+
+        <p class="home-section-kicker"
+           data-en="06 / THE ADVENTURE CONTINUES"
+           data-ar="٠٦ / المغامرة مستمرة">
+            06 / THE ADVENTURE CONTINUES
+        </p>
+
+        <h2 class="adventure-title">
+
+            <span data-en="STAY CURIOUS."
+                  data-ar="كن فضولياً.">
+                STAY CURIOUS.
+            </span>
+
+            <span data-en="STAY WILD."
+                  data-ar="ابقَ قريباً من البرية.">
+                STAY WILD.
+            </span>
+
+        </h2>
+
+        <p class="adventure-description"
+           data-en="The world is wilder than you imagine. Your next adventure starts here."
+           data-ar="العالم أكثر برية مما تتخيل. مغامرتك القادمة تبدأ هنا.">
+            The world is wilder than you imagine.
+            Your next adventure starts here.
+        </p>
+
+        <a class="btn adventure-button"
+           href="habitats.html"
+           data-en="Begin Your Adventure"
+           data-ar="ابدأ مغامرتك">
+            Begin Your Adventure
+        </a>
+
+    </div>
+
+    <a class="adventure-badge"
+       href="experiences.html">
+
+        <span data-en="BORN TO"
+              data-ar="وُلدنا">
+            BORN TO
+        </span>
+
+        <span data-en="EXPLORE"
+              data-ar="لنستكشف">
+            EXPLORE
+        </span>
+
+    </a>
+
+</section>
+
+</main>
+
+<footer id="site-footer" data-root="./"></footer>
 
 </body>
 
 </html>
+

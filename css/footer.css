@@ -1,0 +1,329 @@
+
+.site-footer {
+    padding-block: 48px 36px;
+    background: var(--forest);
+    color: var(--sand);
+    overflow: hidden;
+}
+
+.footer-inner {
+    width: 87.5%;
+    max-width: 1800px;
+    margin-inline: auto;
+    container-type: inline-size;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20% 17%;
+    gap: 36px;
+    padding-bottom: 64px;
+}
+
+.footer-brand {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4.28cqw, 72px);
+    line-height: 1.2;
+    color: var(--rainforest);
+    transition: color 0.25s ease;
+}
+
+.footer-brand:hover {
+    color: var(--canvas);
+}
+
+.footer-tagline {
+    margin-top: 28px;
+    font-size: clamp(16px, 1.78cqw, 26px);
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.footer-tagline span {
+    display: block;
+}
+
+.footer-location {
+    margin-top: 18px;
+    font-size: clamp(12px, 1.78cqw, 24px);
+    color: #b4b9ad;
+    font-weight: 400;
+}
+
+.footer-official-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid currentColor;
+}
+
+.footer-column h3 {
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.5cqw, 38px);
+    font-weight: 400;
+    color: var(--savannah);
+}
+
+.footer-column nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-column a {
+    width: fit-content;
+    font-size: clamp(14px, 1.78cqw, 26px);
+    font-weight: 400;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-column a:hover {
+    color: var(--savannah);
+    transform: translateX(4px);
+}
+
+.footer-middle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(231, 217, 191, 0.5);
+}
+
+.footer-middle p {
+    font-size: clamp(16px, 2.68cqw, 38px);
+    font-weight: 400;
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    min-width: 213px;
+    padding: 12px 24px;
+    border: 2px solid var(--savannah);
+    border-radius: 68px;
+    color: var(--savannah);
+    font-size: clamp(14px, 1.78cqw, 26px);
+    font-weight: 600;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.back-to-top:hover {
+    background: var(--savannah);
+    color: var(--forest);
+}
+
+.footer-display {
+    margin-block: 40px;
+    font-family: var(--font-display);
+    font-size: 15.2cqw;
+    line-height: 1.1;
+    letter-spacing: 0.035em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--rainforest);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(231, 217, 191, 0.5);
+    color: var(--canvas);
+}
+
+.footer-bottom p,
+.footer-bottom button {
+    font-size: clamp(12px, 1.6cqw, 22px);
+    font-weight: 400;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-legal button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.footer-legal button:hover {
+    color: var(--savannah);
+    text-decoration: underline;
+}
+
+.footer-dialog {
+    width: min(520px, calc(100% - 40px));
+    max-height: 80svh;
+    padding: 32px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--canvas);
+    color: var(--forest);
+}
+
+.footer-dialog::backdrop {
+    background: rgba(15, 26, 12, 0.65);
+    backdrop-filter: blur(8px);
+}
+
+.footer-dialog h2 {
+    font-size: 36px;
+    letter-spacing: 0.04em;
+}
+
+.footer-dialog p {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.footer-dialog a {
+    display: block;
+    width: fit-content;
+    margin-top: 12px;
+    border-bottom: 1px solid currentColor;
+    overflow-wrap: anywhere;
+}
+
+.footer-dialog .btn {
+    margin-top: 28px;
+}
+
+html[lang="ar"] .footer-display {
+    font-size: 12cqw;
+    font-weight: 900;
+    letter-spacing: 0;
+}
+
+html[lang="ar"] .footer-column h3 {
+    font-weight: 900;
+}
+
+html[dir="rtl"] .footer-column a:hover {
+    transform: translateX(-4px);
+}
+
+@media (max-width: 991px) {
+    .footer-inner {
+        width: calc(100% - 64px);
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 23% 26%;
+        gap: 24px;
+        padding-bottom: 48px;
+    }
+
+    .footer-column nav {
+        gap: 10px;
+    }
+
+    .footer-middle {
+        padding-top: 28px;
+    }
+
+    .back-to-top {
+        min-width: 160px;
+        min-height: 46px;
+    }
+
+    .footer-display {
+        margin-block: 32px;
+    }
+}
+
+@media (max-width: 599px) {
+    .site-footer {
+        padding-block: 36px 24px;
+    }
+
+    .footer-inner {
+        width: calc(100% - 40px);
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 12px;
+        padding-bottom: 32px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+    .footer-tagline {
+        margin-top: 16px;
+    }
+
+    .footer-location {
+        margin-top: 12px;
+    }
+
+    .footer-column {
+        grid-column: span 1;
+    }
+
+    .footer-column:last-child {
+        grid-column: span 2;
+    }
+
+    .footer-column h3 {
+        margin-bottom: 14px;
+    }
+
+    .footer-column a {
+        font-size: 13px;
+    }
+
+    .footer-middle {
+        align-items: flex-start;
+    }
+
+    .footer-middle p {
+        max-width: 48%;
+        font-size: 14px;
+    }
+
+    .back-to-top {
+        min-width: 0;
+        min-height: 40px;
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .footer-display {
+        margin-block: 28px;
+        font-size: 15cqw;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .footer-legal {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .footer-dialog {
+        padding: 24px;
+    }
+}
