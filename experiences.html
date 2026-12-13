@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore wildlife through augmented and virtual reality at Giza Zoo.">
+    <title>Experiences — Giza Zoo</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/experiences.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+
+    <script src="js/navigation.js" defer></script>
+    <script src="js/experiences.js" defer></script>
+    <script src="js/footer.js" defer></script>
+
+    <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+    </script>
+
+</head>
+
+<body>
+
+<header id="site-header" data-root="./"></header>
+
+<main id="main-content">
+
+    <section class="xr-hero">
+
+        <img class="xr-hero-background"
+             src="assets/images/image-66.webp"
+             alt="">
+
+        <div class="xr-hero-content">
+
+            <p class="xr-kicker"
+               data-en="A NEW WAY TO EXPERIENCE THE WILD"
+               data-ar="طريقة جديدة لاستكشاف الحياة البرية">
+                A NEW WAY TO EXPERIENCE THE WILD
+            </p>
+
+            <h1 class="xr-hero-title">
+
+                <span class="xr-title-line">
+                    <span data-en="REALITY IS ONLY"
+                          data-ar="الواقع ليس سوى">
+                        REALITY IS ONLY
+                    </span>
+                </span>
+
+                <span class="xr-title-line">
+                    <span data-en="THE BEGINNING."
+                          data-ar="البداية.">
+                        THE BEGINNING.
+                    </span>
+                </span>
+
+            </h1>
+
+            <div class="xr-hero-art">
+
+                <div class="xr-hero-layer xr-layer-left">
+                    <img src="assets/images/image-55.webp"
+                         alt="Wildlife">
+                </div>
+
+                <div class="xr-hero-layer xr-layer-center">
+                    <img src="assets/images/image-25.webp"
+                         alt="Virtual reality experience">
+                </div>
+
+                <div class="xr-hero-layer xr-layer-right">
+                    <img src="assets/images/imggg.webp"
+                         alt="Immersive wildlife experience">
+                </div>
+
+            </div>
+
+            <div class="xr-hero-bottom">
+
+                <p data-en="Beyond the screen. Beyond the ordinary. Get closer to the wild than ever before."
+                   data-ar="ما وراء الشاشة والمألوف. اقترب من الحياة البرية أكثر من أي وقت مضى.">
+                    Beyond the screen. Beyond the ordinary.
+                    Get closer to the wild than ever before.
+                </p>
+
+                <a class="xr-button xr-button-light"
+                   href="#choose-experience"
+                   data-en="Begin Your Adventure"
+                   data-ar="ابدأ مغامرتك">
+                    Begin Your Adventure
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="xr-choose xr-section"
+             id="choose-experience">
+
+        <div class="xr-container">
+
+            <div class="xr-section-heading">
+
+                <p class="xr-kicker"
+                   data-en="TWO WAYS TO GO BEYOND"
+                   data-ar="طريقتان لتجاوز الحدود">
+                    TWO WAYS TO GO BEYOND
+                </p>
+
+                <h2 data-en="CHOOSE YOUR REALITY."
+                    data-ar="اختر واقعك.">
+                    CHOOSE YOUR REALITY.
+                </h2>
+
+            </div>
+
+            <div class="xr-polaroids">
+
+                <article class="xr-polaroid xr-polaroid-ar">
+
+                    <a href="#ar">
+
+                        <img src="assets/images/xr-ar-polaroid.png"
+                             alt="Augmented reality — Bring the wild home"
+                             loading="lazy">
+
+                    </a>
+
+                    <div class="xr-polaroid-description">
+
+                        <h3 data-en="Augmented Reality"
+                            data-ar="الواقع المعزز">
+                            Augmented Reality
+                        </h3>
+
+                        <p data-en="Bring extraordinary wildlife into your own surroundings. Discover animals up close and explore their remarkable adaptations."
+                           data-ar="أحضر الحياة البرية المذهلة إلى محيطك. اكتشف الحيوانات عن قرب وتعرف على تكيفاتها المميزة.">
+                            Bring extraordinary wildlife into your own surroundings.
+                            Discover animals up close and explore their remarkable adaptations.
+                        </p>
+
+                        <a class="xr-button"
+                           href="#ar"
+                           data-en="Explore AR"
+                           data-ar="استكشف الواقع المعزز">
+                            Explore AR
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="xr-polaroid xr-polaroid-vr">
+
+                    <a href="#vr">
+
+                        <img src="assets/images/xr-vr-polaroid.png"
+                             alt="Virtual reality — Step into the wild"
+                             loading="lazy">
+
+                    </a>
+
+                    <div class="xr-polaroid-description">
+
+                        <h3 data-en="Virtual Reality"
+                            data-ar="الواقع الافتراضي">
+                            Virtual Reality
+                        </h3>
+
+                        <p data-en="Leave the ordinary behind and step inside extraordinary natural habitats. Explore the wild from an entirely new perspective."
+                           data-ar="اترك العالم المألوف وادخل إلى موائل طبيعية مذهلة. استكشف الحياة البرية من منظور جديد تماماً.">
+                            Leave the ordinary behind and step inside extraordinary
+                            natural habitats. Explore the wild from an entirely new perspective.
+                        </p>
+
+                        <a class="xr-button"
+                           href="#vr"
+                           data-en="Explore VR"
+                           data-ar="استكشف الواقع الافتراضي">
+                            Explore VR
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="xr-ar xr-section" id="ar">
+
+        <div class="xr-container">
+
+            <div class="xr-section-heading xr-heading-split">
+
+                <div>
+
+                    <p class="xr-kicker"
+                       data-en="01 / AUGMENTED REALITY"
+                       data-ar="٠١ / الواقع المعزز">
+                        01 / AUGMENTED REALITY
+                    </p>
+
+                    <h2 data-en="BRING THE WILD HOME."
+                        data-ar="أحضر البرية إلى منزلك.">
+                        BRING THE WILD HOME.
+                    </h2>
+
+                </div>
+
+                <p data-en="Ten extraordinary animals. Endless discoveries. Choose your wildlife companion and explore what makes each species unique."
+                   data-ar="عشرة حيوانات مذهلة واكتشافات لا تنتهي. اختر حيوانك واكتشف ما يميز كل نوع.">
+                    Ten extraordinary animals. Endless discoveries.
+                    Choose your wildlife companion and explore
+                    what makes each species unique.
+                </p>
+
+            </div>
+
+            <div class="xr-animal-grid"
+                 id="xr-animal-grid">
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="xr-preview xr-section"
+             id="ar-preview">
+
+        <div class="xr-container">
+
+            <div class="xr-section-heading">
+
+                <p class="xr-kicker"
+                   data-en="GET CLOSER"
+                   data-ar="اقترب أكثر">
+                    GET CLOSER
+                </p>
+
+                <h2 data-en="EVERY ANGLE. EVERY DETAIL."
+                    data-ar="كل زاوية. كل تفصيل.">
+                    EVERY ANGLE. EVERY DETAIL.
+                </h2>
+
+            </div>
+
+            <div class="xr-preview-layout">
+
+                <div class="xr-preview-stage"
+                     id="xr-preview-stage">
+
+                    <span class="xr-preview-label"
+                          data-en="INTERACTIVE PREVIEW"
+                          data-ar="معاينة تفاعلية">
+                        INTERACTIVE PREVIEW
+                    </span>
+
+                    <model-viewer
+                    class="xr-preview-model"
+                    id="xr-preview-animal"
+                    src="assets/models/lion.glb"
+                    alt="Interactive 3D model of an African lion"
+                    camera-controls
+                    auto-rotate
+                    auto-rotate-delay="2000"
+                    rotation-per-second="15deg"
+                    camera-orbit="35deg 75deg auto"
+                    camera-target="auto auto auto"
+                    shadow-intensity="1"
+                    shadow-softness="0.8"
+                    exposure="1"
+                    environment-image="neutral"
+                    interaction-prompt="none"
+                    touch-action="pan-y"
+                    loading="lazy"
+                    disable-zoom
+                    disable-pan>
+
+                    <div class="xr-model-progress" slot="progress-bar">
+                        <div id="xr-model-progress-bar"></div>
+                    </div>
+
+                </model-viewer>
+
+                <p class="xr-model-error" id="xr-model-error" role="status" hidden></p>
+
+                    <div class="xr-preview-controls">
+
+    <button type="button"
+            id="xr-model-toggle"
+            aria-label="Pause motion"
+            aria-pressed="false">
+
+        <svg id="xr-motion-icon"
+             viewBox="0 0 24 24"
+             fill="currentColor"
+             width="20"
+             height="20"
+             aria-hidden="true">
+            <path d="M8 5H11V19H8ZM14 5H17V19H14Z"/>
+        </svg>
+
+        <span id="xr-motion-label">Pause</span>
+
+    </button>
+
+    <button type="button"
+            id="xr-reset"
+            data-en="Reset"
+            data-ar="إعادة ضبط">
+        Reset
+    </button>
+
+</div>
+
+                    <div class="xr-model-navigation">
+
+    <button type="button" id="xr-previous-animal" aria-label="Previous animal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5M12 5L5 12L12 19"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <button type="button" id="xr-next-animal" aria-label="Next animal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12H19M12 5L19 12L12 19"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+</div>
+
+<p class="xr-model-instruction"
+   data-en="DRAG TO ROTATE"
+   data-ar="اسحب للتدوير">
+    DRAG TO ROTATE
+</p>
+
+                </div>
+
+                <div class="xr-preview-information">
+
+                    <p class="xr-kicker"
+                       id="xr-preview-index">
+                        01 / 10
+                    </p>
+
+                    <h3 id="xr-preview-name">
+                        AFRICAN LION.
+                    </h3>
+
+                    <p class="xr-scientific-name"
+                       id="xr-preview-scientific">
+                        Panthera leo
+                    </p>
+
+                    <p id="xr-preview-description"></p>
+
+                    <div class="xr-animal-fact">
+
+                        <span class="xr-kicker"
+                              data-en="DID YOU KNOW?"
+                              data-ar="هل تعلم؟">
+                            DID YOU KNOW?
+                        </span>
+
+                        <p id="xr-preview-fact"></p>
+
+                    </div>
+
+                    <a class="xr-button"
+                       id="xr-profile-link"
+                       href="animals/lion.html"
+                       data-en="Discover This Animal"
+                       data-ar="اكتشف هذا الحيوان">
+                        Discover This Animal
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+   <section class="xr-vr xr-section" id="vr">
+
+    <div class="xr-container">
+
+        <div class="xr-vr-grid">
+
+            <button class="xr-vr-card"
+                    data-expedition="0"
+                    aria-label="Explore Savannah Expedition"
+                    type="button">
+
+                <img src="assets/images/image-90.webp"
+                     alt="Savannah Expedition"
+                     loading="lazy">
+
+                <span class="xr-vr-overlay"
+                      data-en="SAVANNAH EXPEDITION."
+                      data-ar="رحلة السافانا.">
+                    SAVANNAH EXPEDITION.
+                </span>
+
+            </button>
+
+            <div class="xr-vr-heading">
+
+                <h2 data-en="WORLDS WITHOUT WALLS."
+                    data-ar="عوالم بلا جدران.">
+                    WORLDS WITHOUT WALLS.
+                </h2>
+
+            </div>
+
+            <button class="xr-vr-card"
+                    data-expedition="1"
+                    aria-label="Explore Amazonia Expedition"
+                    type="button">
+
+                <img src="assets/images/image-66.webp"
+                     alt="Amazonia Expedition"
+                     loading="lazy">
+
+                <span class="xr-vr-overlay"
+                      data-en="AMAZONIA EXPEDITION."
+                      data-ar="رحلة الأمازون.">
+                    AMAZONIA EXPEDITION.
+                </span>
+
+            </button>
+
+            <button class="xr-vr-card"
+                    data-expedition="2"
+                    aria-label="Explore Wild Egypt Expedition"
+                    type="button">
+
+                <img src="assets/images/image-91.webp"
+                     alt="Wild Egypt Expedition"
+                     loading="lazy">
+
+                <span class="xr-vr-overlay"
+                      data-en="WILD EGYPT EXPEDITION."
+                      data-ar="رحلة براري مصر.">
+                    WILD EGYPT EXPEDITION.
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <section class="xr-modes xr-section"
+             id="exploration-modes">
+
+        <div class="xr-container">
+
+            <div class="xr-section-heading">
+
+                <p class="xr-kicker"
+                   data-en="MAKE IT YOUR OWN"
+                   data-ar="اجعلها تجربتك الخاصة">
+                    MAKE IT YOUR OWN
+                </p>
+
+                <h2 data-en="ONE WILD WORLD."
+                    data-ar="عالم بري واحد.">
+                    ONE WILD WORLD.
+                </h2>
+
+                <h2 data-en="THREE WAYS TO EXPLORE."
+                    data-ar="ثلاث طرق للاستكشاف.">
+                    THREE WAYS TO EXPLORE.
+                </h2>
+
+            </div>
+
+            <div class="xr-mode-grid">
+
+                <button class="xr-mode-card"
+                        data-mode="kids"
+                        aria-pressed="false">
+
+                    <span class="xr-mode-number">01</span>
+
+                    <img src="assets/images/image-93.webp"
+                         alt=""
+                         loading="lazy">
+
+                    <h3 data-en="LITTLE EXPLORERS."
+                        data-ar="المستكشفون الصغار.">
+                        LITTLE EXPLORERS.
+                    </h3>
+
+                    <p data-en="Simple discoveries for curious young minds."
+                       data-ar="اكتشافات بسيطة للعقول الصغيرة الفضولية.">
+                        Simple discoveries for curious young minds.
+                    </p>
+
+                    <span class="xr-mode-select"
+                          data-en="Select Mode"
+                          data-ar="اختر الوضع">
+                        Select Mode
+                    </span>
+
+                </button>
+
+                <button class="xr-mode-card is-selected"
+                        data-mode="explorer"
+                        aria-pressed="true">
+
+                    <span class="xr-mode-number">02</span>
+
+                    <img src="assets/images/image-94.webp"
+                         alt=""
+                         loading="lazy">
+
+                    <h3 data-en="WILD EXPLORERS."
+                        data-ar="مستكشفو البرية.">
+                        WILD EXPLORERS.
+                    </h3>
+
+                    <p data-en="Discover wildlife, habitats and extraordinary adaptations."
+                       data-ar="اكتشف الحياة البرية والموائل والتكيفات المذهلة.">
+                        Discover wildlife, habitats and extraordinary adaptations.
+                    </p>
+
+                    <span class="xr-mode-select"
+                          data-en="Selected"
+                          data-ar="تم الاختيار">
+                        Selected
+                    </span>
+
+                </button>
+
+                <button class="xr-mode-card"
+                        data-mode="research"
+                        aria-pressed="false">
+
+                    <span class="xr-mode-number">03</span>
+
+                    <img src="assets/images/image-95.webp"
+                         alt=""
+                         loading="lazy">
+
+                    <h3 data-en="WILDLIFE RESEARCHERS."
+                        data-ar="باحثو الحياة البرية.">
+                        WILDLIFE RESEARCHERS.
+                    </h3>
+
+                    <p data-en="Dive deeper into species, ecosystems and conservation."
+                       data-ar="تعمق في دراسة الأنواع والنظم البيئية والحفاظ على الطبيعة.">
+                        Dive deeper into species, ecosystems and conservation.
+                    </p>
+
+                    <span class="xr-mode-select"
+                          data-en="Select Mode"
+                          data-ar="اختر الوضع">
+                        Select Mode
+                    </span>
+
+                </button>
+
+            </div>
+
+            <p class="xr-mode-status"
+               id="xr-mode-status"
+               aria-live="polite">
+            </p>
+
+            <a class="xr-button xr-mode-start"
+               href="#ar-preview"
+               data-en="Start Exploring"
+               data-ar="ابدأ الاستكشاف">
+                Start Exploring
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="xr-faq xr-section" id="xr-faq">
+
+        <div class="xr-container xr-faq-layout">
+
+            <div class="xr-faq-intro">
+
+                <p class="xr-kicker"
+                   data-en="BEFORE YOU BEGIN"
+                   data-ar="قبل أن تبدأ">
+                    BEFORE YOU BEGIN
+                </p>
+
+                <h2 data-en="READY TO GO WILD?"
+                    data-ar="هل أنت مستعد للبرية؟">
+                    READY TO GO WILD?
+                </h2>
+
+                <p data-en="Everything you need to know before beginning your immersive wildlife adventure."
+                   data-ar="كل ما تحتاج إلى معرفته قبل بدء مغامرتك الغامرة في الحياة البرية.">
+                    Everything you need to know before beginning
+                    your immersive wildlife adventure.
+                </p>
+
+                <img src="assets/images/image-90.webp"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
+            <div class="xr-accordion">
+
+                <details open>
+
+                    <summary>
+
+                        <span data-en="What is augmented reality?"
+                              data-ar="ما هو الواقع المعزز؟">
+                            What is augmented reality?
+                        </span>
+
+                        <span class="xr-faq-symbol"
+                              aria-hidden="true">
+                        </span>
+
+                    </summary>
+
+                    <p data-en="Augmented reality places digital objects within your real surroundings, allowing you to explore wildlife from a new perspective."
+                       data-ar="يضع الواقع المعزز عناصر رقمية داخل محيطك الحقيقي، مما يسمح لك باستكشاف الحياة البرية من منظور جديد.">
+                        Augmented reality places digital objects within your real
+                        surroundings, allowing you to explore wildlife from a new perspective.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+
+                        <span data-en="What is virtual reality?"
+                              data-ar="ما هو الواقع الافتراضي؟">
+                            What is virtual reality?
+                        </span>
+
+                        <span class="xr-faq-symbol"
+                              aria-hidden="true">
+                        </span>
+
+                    </summary>
+
+                    <p data-en="Virtual reality allows you to explore digitally recreated environments and experience wildlife within immersive habitats."
+                       data-ar="يتيح لك الواقع الافتراضي استكشاف البيئات المعاد إنشاؤها رقمياً وتجربة الحياة البرية داخل موائل غامرة.">
+                        Virtual reality allows you to explore digitally recreated
+                        environments and experience wildlife within immersive habitats.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+
+                        <span data-en="Do I need a VR headset?"
+                              data-ar="هل أحتاج إلى نظارة واقع افتراضي؟">
+                            Do I need a VR headset?
+                        </span>
+
+                        <span class="xr-faq-symbol"
+                              aria-hidden="true">
+                        </span>
+
+                    </summary>
+
+                    <p data-en="You can explore the website previews using a phone, tablet or computer. Full immersive headset experiences will require compatible hardware."
+                       data-ar="يمكنك استكشاف معاينات الموقع باستخدام الهاتف أو الجهاز اللوحي أو الكمبيوتر. تتطلب التجارب الغامرة الكاملة أجهزة متوافقة.">
+                        You can explore the website previews using a phone,
+                        tablet or computer. Full immersive headset experiences
+                        will require compatible hardware.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+
+                        <span data-en="Are these experiences suitable for children?"
+                              data-ar="هل هذه التجارب مناسبة للأطفال؟">
+                            Are these experiences suitable for children?
+                        </span>
+
+                        <span class="xr-faq-symbol"
+                              aria-hidden="true">
+                        </span>
+
+                    </summary>
+
+                    <p data-en="The Little Explorers mode presents simplified educational information. Children should use immersive devices with appropriate adult supervision and follow device age recommendations."
+                       data-ar="يقدم وضع المستكشفين الصغار معلومات تعليمية مبسطة. يجب استخدام الأجهزة الغامرة تحت إشراف مناسب واتباع توصيات العمر الخاصة بالجهاز.">
+                        The Little Explorers mode presents simplified educational
+                        information. Children should use immersive devices with
+                        appropriate adult supervision and follow device age recommendations.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+
+                        <span data-en="Can I explore without downloading an app?"
+                              data-ar="هل يمكنني الاستكشاف دون تنزيل تطبيق؟">
+                            Can I explore without downloading an app?
+                        </span>
+
+                        <span class="xr-faq-symbol"
+                              aria-hidden="true">
+                        </span>
+
+                    </summary>
+
+                    <p data-en="Yes. The interactive website previews are available directly through your browser."
+                       data-ar="نعم، تتوفر المعاينات التفاعلية للموقع مباشرة من خلال متصفحك.">
+                        Yes. The interactive website previews are available
+                        directly through your browser.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<dialog class="xr-expedition-dialog"
+        id="xr-expedition-dialog">
+
+    <div class="xr-dialog-content">
+
+        <button class="xr-dialog-close"
+                id="xr-dialog-close"
+                aria-label="Close"
+                type="button">
+            ×
+        </button>
+
+        <img id="xr-dialog-image" alt="">
+
+        <div class="xr-dialog-information">
+
+            <p class="xr-kicker"
+               data-en="VIRTUAL EXPEDITION PREVIEW"
+               data-ar="معاينة الرحلة الافتراضية">
+                VIRTUAL EXPEDITION PREVIEW
+            </p>
+
+            <h2 id="xr-dialog-title"></h2>
+
+            <p id="xr-dialog-description"></p>
+
+            <a class="xr-button"
+               id="xr-dialog-link"
+               href="habitats.html"
+               data-en="Discover This Habitat"
+               data-ar="اكتشف هذا الموئل">
+                Discover This Habitat
+            </a>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<footer id="site-footer" data-root="./"></footer>
+
+</body>
+</html>
