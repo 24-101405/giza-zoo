@@ -64,14 +64,7 @@
                         EST. 1891 / GIZA, EGYPT
                     </p>
 
-                    <a class="footer-official-link"
-                       href="https://gizazoo.com/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       data-en="Official Zoo Website & Contact"
-                       data-ar="الموقع الرسمي والتواصل">
-                        Official Zoo Website & Contact
-                    </a>
+                   
 
                 </div>
 
