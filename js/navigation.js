@@ -1,0 +1,482 @@
+
+
+(() => {
+    "use strict";
+
+    const header = document.querySelector("#site-header");
+
+    if (!header) return;
+
+    const root = header.dataset.root || "./";
+
+    /* Navigation Data */
+
+    const pages = [
+        {
+            en: "Habitats",
+            ar: "الموائل الطبيعية",
+            url: "habitats.html"
+        },
+        {
+            en: "Experiences",
+            ar: "التجارب",
+            url: "experiences.html"
+        },
+        {
+            en: "Our Legacy",
+            ar: "إرثنا",
+            url: "legacy.html"
+        },
+        {
+            en: "Conservation",
+            ar: "حماية الطبيعة",
+            url: "conservation.html"
+        }
+    ];
+
+    const animals = [
+        { en: "Lion", ar: "الأسد", id: "lion" },
+        { en: "Elephant", ar: "الفيل", id: "elephant" },
+        { en: "Giraffe", ar: "الزرافة", id: "giraffe" },
+        { en: "Tiger", ar: "النمر", id: "tiger" },
+        { en: "Zebra", ar: "الحمار الوحشي", id: "zebra" },
+        { en: "Cheetah", ar: "الفهد", id: "cheetah" },
+        { en: "Lemur", ar: "الليمور", id: "lemur" },
+        { en: "Capybara", ar: "الكابيبارا", id: "capybara" },
+        { en: "Flamingo", ar: "الفلامنجو", id: "flamingo" },
+        { en: "Vulture", ar: "النسر المصري", id: "vulture" }
+    ];
+
+    /* SVG Icons */
+
+    const icons = {
+        chevron: `
+            <svg class="dropdown-chevron"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+                <path d="M6 9L12 15L18 9"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        `,
+
+        menu: `
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+                <path d="M3 8H21M3 16H21"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"/>
+            </svg>
+        `,
+
+        close: `
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+                <path d="M6 6L18 18M18 6L6 18"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"/>
+            </svg>
+        `
+    };
+
+    /* Reusable Link Generator */
+
+    function createLink(item, className = "") {
+        return `
+            <a class="${className}"
+               href="${root}${item.url}"
+               data-en="${item.en}"
+               data-ar="${item.ar}">
+                ${item.en}
+            </a>
+        `;
+    }
+
+    const animalLinks = animals.map(animal =>
+        createLink({
+            en: animal.en,
+            ar: animal.ar,
+            url: `animals/${animal.id}.html`
+        })
+    );
+
+    /* Render Header */
+
+    header.classList.add("site-header");
+
+    header.innerHTML = `
+        <div class="nav-shell">
+
+            <nav class="desktop-nav"
+                 aria-label="Main navigation"
+                 data-label-en="Main navigation"
+                 data-label-ar="القائمة الرئيسية">
+
+                <div class="nav-dropdown">
+
+                    <button class="dropdown-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="animal-dropdown">
+
+                        <span data-en="Animals"
+                              data-ar="الحيوانات">
+                            Animals
+                        </span>
+
+                        ${icons.chevron}
+
+                    </button>
+
+                    <ul class="dropdown-panel"
+                        id="animal-dropdown"
+                        inert>
+                        ${animalLinks.map(link =>
+                            `<li>${link}</li>`
+                        ).join("")}
+                    </ul>
+
+                </div>
+
+                ${pages.map(page =>
+                    createLink(page, "nav-link")
+                ).join("")}
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <button class="language-switch"
+                        type="button"
+                        aria-label="Switch to Arabic">
+                    العربية
+                </button>
+
+                <button class="menu-toggle"
+                        type="button"
+                        aria-label="Open navigation"
+                        data-label-en="Open navigation"
+                        data-label-ar="فتح القائمة"
+                        aria-expanded="false"
+                        aria-controls="mobile-drawer">
+                    ${icons.menu}
+                </button>
+
+            </div>
+
+            <a href="${root}index.html"
+               class="nav-brand"
+               aria-label="Giza Zoo home"
+               data-label-en="Giza Zoo home"
+               data-label-ar="الصفحة الرئيسية لحديقة الجيزة">
+                GIZA ZOO.
+            </a>
+
+        </div>
+
+        <dialog class="mobile-drawer"
+                id="mobile-drawer"
+                aria-labelledby="drawer-title">
+
+            <div class="drawer-panel">
+
+                <div class="drawer-header">
+
+                    <a href="${root}index.html"
+                       class="nav-brand">
+                        GIZA ZOO.
+                    </a>
+
+                    <button class="drawer-close"
+                            type="button"
+                            aria-label="Close navigation"
+                            data-label-en="Close navigation"
+                            data-label-ar="إغلاق القائمة">
+                        ${icons.close}
+                    </button>
+
+                </div>
+
+                <p class="drawer-label"
+                   id="drawer-title"
+                   data-en="Explore the zoo"
+                   data-ar="استكشف الحديقة">
+                    Explore the zoo
+                </p>
+
+                <nav class="drawer-nav"
+                     aria-label="Mobile navigation"
+                     data-label-en="Mobile navigation"
+                     data-label-ar="قائمة الهاتف">
+
+                    ${createLink({
+                        en: "Home",
+                        ar: "الرئيسية",
+                        url: "index.html"
+                    }, "drawer-link")}
+
+                    <details class="drawer-animals">
+
+                        <summary>
+                            <span data-en="Animals"
+                                  data-ar="الحيوانات">
+                                Animals
+                            </span>
+                            ${icons.chevron}
+                        </summary>
+
+                        <div class="drawer-animal-list">
+                            ${animalLinks.join("")}
+                        </div>
+
+                    </details>
+
+                    ${pages.map(page =>
+                        createLink(page, "drawer-link")
+                    ).join("")}
+
+                </nav>
+
+                <div class="drawer-footer">
+                    <p data-en="Wild by nature."
+                       data-ar="برية بطبيعتها.">
+                        Wild by nature.
+                    </p>
+                </div>
+
+            </div>
+
+        </dialog>
+    `;
+
+    /* Sticky Navigation */
+
+    function updateHeader() {
+        header.classList.toggle(
+            "is-scrolled",
+            window.scrollY > 70
+        );
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateHeader,
+        { passive: true }
+    );
+
+    updateHeader();
+
+    /* Desktop Dropdown */
+
+    const dropdown = header.querySelector(".nav-dropdown");
+    const trigger = header.querySelector(".dropdown-trigger");
+    const dropdownPanel = header.querySelector(".dropdown-panel");
+
+    function setDropdown(open) {
+        dropdown.classList.toggle("is-open", open);
+
+        trigger.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        dropdownPanel.inert = !open;
+    }
+
+    trigger.addEventListener("click", () => {
+        const isOpen = dropdown.classList.contains("is-open");
+        setDropdown(!isOpen);
+    });
+
+    document.addEventListener("click", event => {
+        if (!dropdown.contains(event.target)) {
+            setDropdown(false);
+        }
+    });
+
+    dropdown.addEventListener("focusout", event => {
+        if (!dropdown.contains(event.relatedTarget)) {
+            setDropdown(false);
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            dropdown.classList.contains("is-open")
+        ) {
+            setDropdown(false);
+            trigger.focus();
+        }
+    });
+
+    /* Mobile Navigation */
+
+    const menuToggle = header.querySelector(".menu-toggle");
+    const drawer = header.querySelector(".mobile-drawer");
+    const closeButton = header.querySelector(".drawer-close");
+
+    function openMenu() {
+        if (drawer.open) return;
+
+        setDropdown(false);
+        drawer.showModal();
+
+        document.body.classList.add("menu-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        closeButton.focus();
+    }
+
+    function closeMenu() {
+        if (drawer.open) {
+            drawer.close();
+        }
+    }
+
+    menuToggle.addEventListener("click", openMenu);
+    closeButton.addEventListener("click", closeMenu);
+
+    drawer.addEventListener("close", () => {
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        if (menuToggle.getClientRects().length) {
+            menuToggle.focus();
+        }
+    });
+
+    drawer.addEventListener("click", event => {
+        if (event.target === drawer) {
+            closeMenu();
+        }
+    });
+
+    drawer.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    const desktopBreakpoint = window.matchMedia(
+        "(min-width: 992px)"
+    );
+
+    desktopBreakpoint.addEventListener("change", event => {
+        if (event.matches) {
+            closeMenu();
+        } else {
+            setDropdown(false);
+        }
+    });
+
+    /* Active Page Detection */
+
+    function normalizePath(path) {
+        return path
+            .replace(/\/index\.html$/, "/")
+            .replace(/\/$/, "");
+    }
+
+    const currentPath = normalizePath(
+        window.location.pathname
+    );
+
+    header.querySelectorAll("a[href]").forEach(link => {
+        const linkPath = normalizePath(
+            new URL(link.href).pathname
+        );
+
+        if (linkPath === currentPath) {
+            link.setAttribute("aria-current", "page");
+        }
+    });
+
+    /* Language Switching */
+
+    const languageButton = header.querySelector(
+        ".language-switch"
+    );
+
+    let currentLanguage = "en";
+
+    try {
+        currentLanguage =
+            localStorage.getItem("giza-language") === "ar"
+                ? "ar"
+                : "en";
+    } catch {
+        currentLanguage = "en";
+    }
+
+    function updateLanguage(language) {
+        currentLanguage = language;
+
+        document.documentElement.lang = language;
+
+        document.documentElement.dir =
+            language === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll(
+            "[data-en][data-ar]"
+        ).forEach(element => {
+            element.textContent = element.dataset[language];
+        });
+
+        document.querySelectorAll(
+            "[data-label-en][data-label-ar]"
+        ).forEach(element => {
+            element.setAttribute(
+                "aria-label",
+                language === "ar"
+                    ? element.dataset.labelAr
+                    : element.dataset.labelEn
+            );
+        });
+
+        languageButton.textContent =
+            language === "en" ? "العربية" : "English";
+
+        languageButton.setAttribute(
+            "lang",
+            language === "en" ? "ar" : "en"
+        );
+
+        languageButton.setAttribute(
+            "aria-label",
+            language === "en"
+                ? "Switch to Arabic"
+                : "التبديل إلى الإنجليزية"
+        );
+
+        try {
+            localStorage.setItem(
+                "giza-language",
+                language
+            );
+        } catch {
+            // Language switching remains available
+            // when browser storage is disabled.
+        }
+
+        document.dispatchEvent(
+            new CustomEvent("languagechange", {
+                detail: { language }
+            })
+        );
+    }
+
+    languageButton.addEventListener("click", () => {
+        updateLanguage(
+            currentLanguage === "en" ? "ar" : "en"
+        );
+    });
+
+    updateLanguage(currentLanguage);
+
+})();
