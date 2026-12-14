@@ -4,7 +4,9 @@
 
     const header = document.querySelector("#site-header");
 
-    if (!header) return;
+    if (!header || header.dataset.initialized === "true") return;
+
+    header.dataset.initialized = "true";
 
     const root = header.dataset.root || "./";
 
@@ -78,6 +80,18 @@
                       stroke-width="1.8"
                       stroke-linecap="round"/>
             </svg>
+        `,
+
+        arrow: `
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+                <path d="M7 17L17 7M7 7H17V17"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
         `
     };
 
@@ -86,7 +100,8 @@
             <a class="${className}"
                href="${root}${item.url}"
                data-en="${item.en}"
-               data-ar="${item.ar}">
+               data-ar="${item.ar}"
+               dir="auto">
                 ${item.en}
             </a>
         `;
@@ -101,14 +116,16 @@
     );
 
     header.classList.add("site-header");
+    header.setAttribute("dir", "ltr");
 
     header.innerHTML = `
-        <div class="nav-shell">
+        <div class="nav-shell" dir="ltr">
 
             <nav class="desktop-nav"
                  aria-label="Main navigation"
                  data-label-en="Main navigation"
-                 data-label-ar="القائمة الرئيسية">
+                 data-label-ar="القائمة الرئيسية"
+                 dir="ltr">
 
                 <div class="nav-dropdown">
 
@@ -118,7 +135,8 @@
                             aria-controls="animal-dropdown">
 
                         <span data-en="Animals"
-                              data-ar="الحيوانات">
+                              data-ar="الحيوانات"
+                              dir="auto">
                             Animals
                         </span>
 
@@ -129,9 +147,11 @@
                     <ul class="dropdown-panel"
                         id="animal-dropdown"
                         inert>
+
                         ${animalLinks.map(link =>
                             `<li>${link}</li>`
                         ).join("")}
+
                     </ul>
 
                 </div>
@@ -142,18 +162,26 @@
 
             </nav>
 
-            <div class="nav-actions">
+            <div class="nav-actions" dir="ltr">
 
                 <a href="${root}booking.html"
-                   class="nav-booking-link"
-                   data-en="BOOK TICKETS"
-                   data-ar="احجز التذاكر">
-                    BOOK TICKETS
+                   class="nav-booking-cta"
+                   aria-label="Book your visit">
+
+                    <span data-en="BOOK TICKETS"
+                          data-ar="احجز تذكرتك"
+                          dir="auto">
+                        BOOK TICKETS
+                    </span>
+
+                    ${icons.arrow}
+
                 </a>
 
                 <button class="language-switch"
                         type="button"
-                        aria-label="Switch to Arabic">
+                        aria-label="Switch to Arabic"
+                        lang="ar">
                     العربية
                 </button>
 
@@ -183,7 +211,7 @@
                 id="mobile-drawer"
                 aria-labelledby="drawer-title">
 
-            <div class="drawer-panel">
+            <div class="drawer-panel" dir="auto">
 
                 <div class="drawer-header">
 
@@ -227,6 +255,7 @@
                                   data-ar="الحيوانات">
                                 Animals
                             </span>
+
                             ${icons.chevron}
                         </summary>
 
@@ -240,11 +269,13 @@
                         createLink(page, "drawer-link")
                     ).join("")}
 
-                    ${createLink({
-                        en: "Book Tickets",
-                        ar: "احجز التذاكر",
-                        url: "booking.html"
-                    }, "drawer-link drawer-booking-link")}
+                    <a href="${root}booking.html"
+                       class="drawer-booking-cta"
+                       data-en="BOOK YOUR VISIT"
+                       data-ar="احجز زيارتك">
+                        BOOK YOUR VISIT
+                        ${icons.arrow}
+                    </a>
 
                 </nav>
 
@@ -260,142 +291,16 @@
         </dialog>
     `;
 
-    function updateHeader() {
-        header.classList.toggle(
-            "is-scrolled",
-            window.scrollY > 70
-        );
-    }
-
-    window.addEventListener(
-        "scroll",
-        updateHeader,
-        { passive: true }
-    );
-
-    updateHeader();
-
     const dropdown = header.querySelector(".nav-dropdown");
     const trigger = header.querySelector(".dropdown-trigger");
     const dropdownPanel = header.querySelector(".dropdown-panel");
 
-    function setDropdown(open) {
-        dropdown.classList.toggle("is-open", open);
-
-        trigger.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
-
-        dropdownPanel.inert = !open;
-    }
-
-    trigger.addEventListener("click", () => {
-        const isOpen = dropdown.classList.contains("is-open");
-        setDropdown(!isOpen);
-    });
-
-    document.addEventListener("click", event => {
-        if (!dropdown.contains(event.target)) {
-            setDropdown(false);
-        }
-    });
-
-    dropdown.addEventListener("focusout", event => {
-        if (!dropdown.contains(event.relatedTarget)) {
-            setDropdown(false);
-        }
-    });
-
-    document.addEventListener("keydown", event => {
-        if (
-            event.key === "Escape" &&
-            dropdown.classList.contains("is-open")
-        ) {
-            setDropdown(false);
-            trigger.focus();
-        }
-    });
-
     const menuToggle = header.querySelector(".menu-toggle");
     const drawer = header.querySelector(".mobile-drawer");
     const closeButton = header.querySelector(".drawer-close");
+    const languageButton = header.querySelector(".language-switch");
 
-    function openMenu() {
-        if (drawer.open) return;
-
-        setDropdown(false);
-        drawer.showModal();
-
-        document.body.classList.add("menu-open");
-        menuToggle.setAttribute("aria-expanded", "true");
-
-        closeButton.focus();
-    }
-
-    function closeMenu() {
-        if (drawer.open) {
-            drawer.close();
-        }
-    }
-
-    menuToggle.addEventListener("click", openMenu);
-    closeButton.addEventListener("click", closeMenu);
-
-    drawer.addEventListener("close", () => {
-        document.body.classList.remove("menu-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        if (menuToggle.getClientRects().length) {
-            menuToggle.focus();
-        }
-    });
-
-    drawer.addEventListener("click", event => {
-        if (event.target === drawer) {
-            closeMenu();
-        }
-    });
-
-    drawer.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
-    });
-
-    const desktopBreakpoint = window.matchMedia(
-        "(min-width: 992px)"
-    );
-
-    desktopBreakpoint.addEventListener("change", event => {
-        if (event.matches) {
-            closeMenu();
-        } else {
-            setDropdown(false);
-        }
-    });
-
-    function normalizePath(path) {
-        return path
-            .replace(/\/index\.html$/, "/")
-            .replace(/\/$/, "");
-    }
-
-    const currentPath = normalizePath(
-        window.location.pathname
-    );
-
-    header.querySelectorAll("a[href]").forEach(link => {
-        const linkPath = normalizePath(
-            new URL(link.href).pathname
-        );
-
-        if (linkPath === currentPath) {
-            link.setAttribute("aria-current", "page");
-        }
-    });
-
-    const languageButton = header.querySelector(
-        ".language-switch"
-    );
+    const desktopBreakpoint = window.matchMedia("(min-width: 992px)");
 
     let currentLanguage = "en";
 
@@ -408,23 +313,88 @@
         currentLanguage = "en";
     }
 
+    function normalizePath(path) {
+        return path
+            .replace(/\/index\.html$/, "/")
+            .replace(/\/$/, "");
+    }
+
+    function updateActiveLinks() {
+        const currentPath = normalizePath(window.location.pathname);
+
+        header.querySelectorAll("a[href]").forEach(link => {
+            const linkPath = normalizePath(
+                new URL(link.href).pathname
+            );
+
+            if (linkPath === currentPath) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    function updateHeader() {
+        header.classList.toggle(
+            "is-scrolled",
+            window.scrollY > 70
+        );
+    }
+
+    function setDropdown(open) {
+        dropdown.classList.toggle("is-open", open);
+
+        trigger.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        dropdownPanel.inert = !open;
+    }
+
+    function openMenu() {
+        if (drawer.open) return;
+
+        setDropdown(false);
+
+        if (typeof drawer.showModal === "function") {
+            drawer.showModal();
+        } else {
+            drawer.setAttribute("open", "");
+        }
+
+        document.body.classList.add("menu-open");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        closeButton.focus();
+    }
+
+    function closeMenu() {
+        if (drawer.open) {
+            drawer.close();
+        } else {
+            drawer.removeAttribute("open");
+            document.body.classList.remove("menu-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
     function updateLanguage(language) {
+        if (!["en", "ar"].includes(language)) return;
+
         currentLanguage = language;
 
         document.documentElement.lang = language;
-
         document.documentElement.dir =
             language === "ar" ? "rtl" : "ltr";
 
-        document.querySelectorAll(
-            "[data-en][data-ar]"
-        ).forEach(element => {
+        document.querySelectorAll("[data-en][data-ar]").forEach(element => {
             element.textContent = element.dataset[language];
         });
 
-        document.querySelectorAll(
-            "[data-label-en][data-label-ar]"
-        ).forEach(element => {
+        document.querySelectorAll("[data-label-en][data-label-ar]").forEach(element => {
             element.setAttribute(
                 "aria-label",
                 language === "ar"
@@ -448,13 +418,20 @@
                 : "التبديل إلى الإنجليزية"
         );
 
-        try {
-            localStorage.setItem(
-                "giza-language",
-                language
-            );
-        } catch {
+        languageButton.setAttribute(
+            "aria-pressed",
+            String(language === "ar")
+        );
 
+        header.setAttribute("dir", "ltr");
+
+        header.querySelector(".nav-shell").setAttribute("dir", "ltr");
+        header.querySelector(".desktop-nav").setAttribute("dir", "ltr");
+        header.querySelector(".nav-actions").setAttribute("dir", "ltr");
+
+        try {
+            localStorage.setItem("giza-language", language);
+        } catch {
         }
 
         document.dispatchEvent(
@@ -464,12 +441,84 @@
         );
     }
 
+    trigger.addEventListener("click", () => {
+        const isOpen = dropdown.classList.contains("is-open");
+        setDropdown(!isOpen);
+    });
+
+    document.addEventListener("click", event => {
+        if (!dropdown.contains(event.target)) {
+            setDropdown(false);
+        }
+    });
+
+    dropdown.addEventListener("focusout", event => {
+        if (!dropdown.contains(event.relatedTarget)) {
+            setDropdown(false);
+        }
+    });
+
+    menuToggle.addEventListener("click", openMenu);
+
+    closeButton.addEventListener("click", closeMenu);
+
+    drawer.addEventListener("close", () => {
+        document.body.classList.remove("menu-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        if (menuToggle.getClientRects().length) {
+            menuToggle.focus();
+        }
+    });
+
+    drawer.addEventListener("click", event => {
+        if (event.target === drawer) {
+            closeMenu();
+        }
+    });
+
+    drawer.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    drawer.querySelectorAll(".drawer-animal-list a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
     languageButton.addEventListener("click", () => {
         updateLanguage(
             currentLanguage === "en" ? "ar" : "en"
         );
     });
 
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+
+        if (dropdown.classList.contains("is-open")) {
+            setDropdown(false);
+            trigger.focus();
+        }
+
+        if (drawer.open) {
+            closeMenu();
+        }
+    });
+
+    desktopBreakpoint.addEventListener("change", event => {
+        if (event.matches) {
+            closeMenu();
+        } else {
+            setDropdown(false);
+        }
+    });
+
+    window.addEventListener("scroll", updateHeader, {
+        passive: true
+    });
+
+    updateHeader();
+    updateActiveLinks();
     updateLanguage(currentLanguage);
 
 })();

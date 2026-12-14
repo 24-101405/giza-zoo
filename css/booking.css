@@ -1797,4 +1797,146 @@ html[dir="rtl"] .booking-ticket-status {
     display: block;
     flex-shrink: 0;
 }
+    
 
+/* =========================================
+   BOOKING HERO - SPACING AND ALIGNMENT
+========================================= */
+
+.booking-hero {
+    position: relative;
+    min-height: max(760px, 100svh);
+    height: auto;
+    overflow: hidden;
+}
+
+.booking-hero-content {
+    position: relative;
+    z-index: 2;
+
+    min-height: max(760px, 100svh);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding-top: clamp(155px, 19vh, 205px);
+    padding-bottom: 35px;
+}
+
+.booking-hero-top {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.booking-hero-heading {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-block: 35px 45px;
+    overflow: visible;
+}
+
+.booking-hero-heading h1 {
+    position: relative;
+    display: block;
+
+    height: auto;
+    max-height: none;
+    overflow: visible;
+
+    font-size: clamp(65px, 10.5vw, 155px);
+    line-height: .91;
+
+    padding-bottom: .12em;
+    margin: 12px 0 0;
+}
+
+/* Arabic heading needs additional vertical room */
+
+html[lang="ar"] .booking-hero-heading {
+    direction: rtl;
+    text-align: right;
+}
+
+html[lang="ar"] .booking-hero-heading h1 {
+    line-height: 1.38;
+    padding-top: .08em;
+    padding-bottom: .22em;
+
+    font-size: clamp(58px, 9vw, 125px);
+    overflow: visible;
+}
+
+html[lang="ar"] .booking-hero-heading p {
+    direction: rtl;
+    text-align: right;
+    line-height: 1.8;
+}
+
+.booking-hero-bottom {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+/* Ensure the background never covers the text */
+
+.booking-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Smaller screens */
+
+@media (max-width: 768px) {
+    .booking-hero,
+    .booking-hero-content {
+        min-height: 780px;
+    }
+
+    .booking-hero-content {
+        padding-top: 145px;
+        padding-bottom: 28px;
+    }
+
+    .booking-hero-heading h1 {
+        font-size: clamp(55px, 12vw, 90px);
+        line-height: .98;
+    }
+
+    html[lang="ar"] .booking-hero-heading h1 {
+        font-size: clamp(48px, 11vw, 78px);
+        line-height: 1.4;
+    }
+
+    .booking-hero-heading {
+        margin-block: 30px;
+    }
+}
+
+@media (max-width: 420px) {
+    .booking-hero,
+    .booking-hero-content {
+        min-height: 720px;
+    }
+
+    .booking-hero-content {
+        padding-top: 135px;
+    }
+
+    .booking-hero-heading h1 {
+        font-size: 54px;
+    }
+
+    html[lang="ar"] .booking-hero-heading h1 {
+        font-size: 46px;
+        line-height: 1.42;
+    }
+}
