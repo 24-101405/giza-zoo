@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#263b24">
+    <meta name="description" content="Plan your visit to Giza Zoo. Explore wildlife, choose your tickets and discover unforgettable experiences.">
+    <title>Plan Your Visit | Giza Zoo</title>
+
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/footer.js"></script>
+    <script defer src="js/booking.js"></script>
+</head>
+
+<body>
+
+<header id="site-header" data-root="./"></header>
+
+<main class="booking-page">
+
+    <section class="booking-hero">
+
+        <img src="assets/images/booking-hero.webp"
+             alt=""
+             class="booking-hero-image"
+             fetchpriority="high">
+
+        <div class="booking-hero-overlay"></div>
+
+        <div class="booking-container booking-hero-content">
+
+            <div class="booking-hero-top">
+                <span class="booking-eyebrow"
+                      data-en="PLAN YOUR VISIT"
+                      data-ar="خطط لزيارتك">
+                    PLAN YOUR VISIT
+                </span>
+
+                <a href="#booking-form" class="booking-scroll-link">
+                    <span data-en="START EXPLORING"
+                          data-ar="ابدأ الاستكشاف">
+                        START EXPLORING
+                    </span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 4V20M5 13L12 20L19 13"
+                              stroke="currentColor"
+                              stroke-width="1.6"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="booking-hero-heading">
+                <p data-en="A day beyond the ordinary."
+                   data-ar="يوم يتجاوز كل التوقعات.">
+                    A day beyond the ordinary.
+                </p>
+
+                <h1 data-en="YOUR WILD<br>DAY STARTS<br>HERE."
+                    data-ar="مغامرتك<br>تبدأ<br>هنا.">
+                    YOUR WILD<br>DAY STARTS<br>HERE.
+                </h1>
+            </div>
+
+            <div class="booking-hero-bottom">
+                <span>GIZA ZOO / EGYPT</span>
+                <span data-en="DISCOVER MORE. EXPERIENCE WILDLIFE."
+                      data-ar="اكتشف المزيد. عش تجربة الحياة البرية.">
+                    DISCOVER MORE. EXPERIENCE WILDLIFE.
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking-intro">
+        <div class="booking-container booking-intro-layout">
+
+            <div>
+                <span class="booking-eyebrow booking-dark-eyebrow"
+                      data-en="MAKE IT A DAY TO REMEMBER"
+                      data-ar="اجعل يومك لا يُنسى">
+                    MAKE IT A DAY TO REMEMBER
+                </span>
+
+                <h2 class="booking-display"
+                    data-en="DISCOVER THE<br>EXTRAORDINARY."
+                    data-ar="اكتشف عالمًا<br>استثنائيًا.">
+                    DISCOVER THE<br>EXTRAORDINARY.
+                </h2>
+            </div>
+
+            <div class="booking-intro-copy">
+                <p data-en="From extraordinary animals to immersive experiences, every visit brings you closer to the natural world. Plan your day and discover everything waiting for you."
+                   data-ar="من الحيوانات المذهلة إلى التجارب التفاعلية، تقربك كل زيارة من العالم الطبيعي. خطط ليومك واكتشف كل ما ينتظرك.">
+                    From extraordinary animals to immersive experiences, every visit brings you closer to the natural world. Plan your day and discover everything waiting for you.
+                </p>
+
+                <a href="#booking-form" class="booking-text-link">
+                    <span data-en="PLAN YOUR VISIT"
+                          data-ar="خطط لزيارتك">
+                        PLAN YOUR VISIT
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking-experiences" id="experiences">
+        <div class="booking-container">
+
+            <div class="booking-section-heading">
+                <div>
+                    <span class="booking-eyebrow booking-dark-eyebrow"
+                          data-en="01 / DISCOVER YOUR EXPERIENCES"
+                          data-ar="٠١ / اكتشف تجاربك">
+                        01 / DISCOVER YOUR EXPERIENCES
+                    </span>
+
+                    <h2 class="booking-display"
+                        data-en="MAKE EVERY<br>MOMENT COUNT."
+                        data-ar="اجعل لكل لحظة<br>معنى.">
+                        MAKE EVERY<br>MOMENT COUNT.
+                    </h2>
+                </div>
+
+                <p data-en="Make your day even more memorable with experiences designed to bring you closer to wildlife."
+                   data-ar="اجعل يومك أكثر تميزًا مع تجارب مصممة لتقربك من الحياة البرية.">
+                    Make your day even more memorable with experiences designed to bring you closer to wildlife.
+                </p>
+            </div>
+
+            <div class="booking-experience-grid">
+
+                <article class="booking-experience-card">
+                    <div class="booking-experience-image">
+                        <img src="assets/images/booking-gorilla.webp"
+                             alt="Gorilla in a forest habitat"
+                             loading="lazy">
+                        <span class="booking-image-index">01</span>
+                    </div>
+
+                    <div class="booking-experience-copy">
+                        <span class="booking-card-label"
+                              data-en="GUIDED DISCOVERY"
+                              data-ar="جولة استكشافية">
+                            GUIDED DISCOVERY
+                        </span>
+
+                        <h3 data-en="CLOSER TO NATURE."
+                            data-ar="أقرب إلى الطبيعة.">
+                            CLOSER TO NATURE.
+                        </h3>
+
+                        <p data-en="Discover fascinating wildlife facts and learn more about remarkable species through an educational guided experience."
+                           data-ar="اكتشف معلومات مدهشة عن الحياة البرية وتعرف على الأنواع المميزة من خلال جولة تعليمية.">
+                            Discover fascinating wildlife facts and learn more about remarkable species through an educational guided experience.
+                        </p>
+
+                        <button type="button"
+                                class="booking-add-experience"
+                                data-addon="guided"
+                                aria-pressed="false">
+                            <span data-en="ADD TO MY VISIT"
+                                  data-ar="أضف إلى زيارتي">
+                                ADD TO MY VISIT
+                            </span>
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="booking-experience-card booking-experience-offset">
+                    <div class="booking-experience-image">
+                        <img src="assets/images/booking-macaw.webp"
+                             alt="Scarlet macaws in their natural habitat"
+                             loading="lazy">
+                        <span class="booking-image-index">02</span>
+                    </div>
+
+                    <div class="booking-experience-copy">
+                        <span class="booking-card-label"
+                              data-en="YOUNG EXPLORERS"
+                              data-ar="المستكشفون الصغار">
+                            YOUNG EXPLORERS
+                        </span>
+
+                        <h3 data-en="DISCOVERY FOR ALL."
+                            data-ar="الاكتشاف للجميع.">
+                            DISCOVERY FOR ALL.
+                        </h3>
+
+                        <p data-en="Make wildlife discovery an exciting part of your family day with interactive educational activities."
+                           data-ar="اجعل اكتشاف الحياة البرية جزءًا ممتعًا من يوم العائلة مع الأنشطة التعليمية التفاعلية.">
+                            Make wildlife discovery an exciting part of your family day with interactive educational activities.
+                        </p>
+
+                        <button type="button"
+                                class="booking-add-experience"
+                                data-addon="kids"
+                                aria-pressed="false">
+                            <span data-en="ADD TO MY VISIT"
+                                  data-ar="أضف إلى زيارتي">
+                                ADD TO MY VISIT
+                            </span>
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="booking-xr-banner">
+                <div class="booking-xr-copy">
+                    <span class="booking-card-label"
+                          data-en="A DIFFERENT PERSPECTIVE"
+                          data-ar="منظور مختلف">
+                        A DIFFERENT PERSPECTIVE
+                    </span>
+
+                    <h3 data-en="STEP INTO<br>THE WILD."
+                        data-ar="ادخل إلى<br>عالم البرية.">
+                        STEP INTO<br>THE WILD.
+                    </h3>
+
+                    <p data-en="Explore immersive augmented and virtual wildlife experiences."
+                       data-ar="استكشف تجارب غامرة للواقع المعزز والافتراضي في عالم الحياة البرية.">
+                        Explore immersive augmented and virtual wildlife experiences.
+                    </p>
+
+                    <button type="button"
+                            class="booking-xr-button"
+                            data-addon="xr"
+                            aria-pressed="false">
+                        <span data-en="ADD XR EXPERIENCE"
+                              data-ar="أضف تجربة الواقع الممتد">
+                            ADD XR EXPERIENCE
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+                <div class="booking-xr-visual">
+                    <img src="assets/images/booking-tiger.webp"
+                         alt="Tiger in a lush habitat"
+                         loading="lazy">
+                    <span class="booking-xr-circle">XR</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking-main" id="booking-form">
+        <div class="booking-container">
+
+            <div class="booking-section-heading">
+                <div>
+                    <span class="booking-eyebrow booking-dark-eyebrow"
+                          data-en="02 / PLAN YOUR VISIT"
+                          data-ar="٠٢ / خطط لزيارتك">
+                        02 / PLAN YOUR VISIT
+                    </span>
+
+                    <h2 class="booking-display"
+                        data-en="YOUR DAY.<br>YOUR WAY."
+                        data-ar="يومك.<br>بطريقتك.">
+                        YOUR DAY.<br>YOUR WAY.
+                    </h2>
+                </div>
+
+                <p data-en="Choose your date, select your tickets and customize your experience."
+                   data-ar="اختر التاريخ وحدد تذاكرك وصمم تجربتك الخاصة.">
+                    Choose your date, select your tickets and customize your experience.
+                </p>
+            </div>
+
+            <div class="booking-workspace">
+
+                <div class="booking-form-column">
+
+                    <div class="booking-progress">
+                        <div class="booking-progress-step active" data-progress="0">
+                            <span>01</span>
+                            <p data-en="TICKETS" data-ar="التذاكر">TICKETS</p>
+                        </div>
+
+                        <span class="booking-progress-line"></span>
+
+                        <div class="booking-progress-step" data-progress="1">
+                            <span>02</span>
+                            <p data-en="DETAILS" data-ar="البيانات">DETAILS</p>
+                        </div>
+
+                        <span class="booking-progress-line"></span>
+
+                        <div class="booking-progress-step" data-progress="2">
+                            <span>03</span>
+                            <p data-en="REVIEW" data-ar="المراجعة">REVIEW</p>
+                        </div>
+                    </div>
+
+                    <form id="booking-form-element" novalidate>
+
+                        <div class="booking-step active" data-step="0">
+
+                            <div class="booking-form-heading">
+                                <span>01</span>
+                                <div>
+                                    <h3 data-en="WHEN ARE YOU VISITING?"
+                                        data-ar="متى تخطط للزيارة؟">
+                                        WHEN ARE YOU VISITING?
+                                    </h3>
+                                    <p data-en="Select your preferred visit date and arrival time."
+                                       data-ar="حدد التاريخ ووقت الوصول المفضل لزيارتك.">
+                                        Select your preferred visit date and arrival time.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <label class="booking-field-label" for="visit-date"
+                                   data-en="VISIT DATE"
+                                   data-ar="تاريخ الزيارة">VISIT DATE</label>
+
+                            <input type="date" id="visit-date" name="visit-date" required>
+
+                            <label class="booking-field-label" for="visit-time"
+                                   data-en="PREFERRED ARRIVAL"
+                                   data-ar="وقت الوصول المفضل">PREFERRED ARRIVAL</label>
+
+                            <select id="visit-time" name="visit-time" required>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">01:00 PM</option>
+                            </select>
+
+                            <div class="booking-ticket-heading">
+                                <h3 data-en="SELECT YOUR TICKETS"
+                                    data-ar="اختر تذاكرك">SELECT YOUR TICKETS</h3>
+                                <span data-en="TICKET OPTIONS"
+                                      data-ar="خيارات التذاكر">TICKET OPTIONS</span>
+                            </div>
+
+                            <div class="booking-ticket-list">
+
+                                <div class="booking-ticket-row">
+                                    <div class="booking-ticket-image">
+                                        <img src="assets/images/booking-rhino.webp" alt="" loading="lazy">
+                                    </div>
+                                    <div class="booking-ticket-info">
+                                        <h4 data-en="ADULT" data-ar="بالغ">ADULT</h4>
+                                        <p data-en="Ages 12 and above" data-ar="١٢ عامًا فأكثر">Ages 12 and above</p>
+                                        <strong>150 EGP</strong>
+                                    </div>
+                                    <div class="booking-quantity">
+                                        <button type="button" data-quantity="adult" data-change="-1" aria-label="Remove adult ticket">−</button>
+                                        <output id="adult-quantity">0</output>
+                                        <button type="button" data-quantity="adult" data-change="1" aria-label="Add adult ticket">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="booking-ticket-row">
+                                    <div class="booking-ticket-image">
+                                        <img src="assets/images/booking-macaw.webp" alt="" loading="lazy">
+                                    </div>
+                                    <div class="booking-ticket-info">
+                                        <h4 data-en="CHILD" data-ar="طفل">CHILD</h4>
+                                        <p data-en="Ages 3–11" data-ar="من ٣ إلى ١١ عامًا">Ages 3–11</p>
+                                        <strong>75 EGP</strong>
+                                    </div>
+                                    <div class="booking-quantity">
+                                        <button type="button" data-quantity="child" data-change="-1" aria-label="Remove child ticket">−</button>
+                                        <output id="child-quantity">0</output>
+                                        <button type="button" data-quantity="child" data-change="1" aria-label="Add child ticket">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="booking-ticket-row">
+                                    <div class="booking-ticket-image">
+                                        <img src="assets/images/booking-family.webp" alt="" loading="lazy">
+                                    </div>
+                                    <div class="booking-ticket-info">
+                                        <h4 data-en="FAMILY PASS" data-ar="تذكرة عائلية">FAMILY PASS</h4>
+                                        <p data-en="2 adults + 2 children" data-ar="بالغان + طفلان">2 adults + 2 children</p>
+                                        <strong>400 EGP</strong>
+                                    </div>
+                                    <div class="booking-quantity">
+                                        <button type="button" data-quantity="family" data-change="-1" aria-label="Remove family pass">−</button>
+                                        <output id="family-quantity">0</output>
+                                        <button type="button" data-quantity="family" data-change="1" aria-label="Add family pass">+</button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="booking-note" id="booking-ticket-error" role="alert"></div>
+
+                            <div class="booking-selected-addons">
+                                <h3 data-en="YOUR EXTRA EXPERIENCES"
+                                    data-ar="تجاربك الإضافية">YOUR EXTRA EXPERIENCES</h3>
+                                <div id="booking-addon-summary">
+                                    <p data-en="No extra experiences selected."
+                                       data-ar="لم يتم اختيار تجارب إضافية.">No extra experiences selected.</p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="booking-primary-button" id="booking-to-details">
+                                <span data-en="CONTINUE TO DETAILS" data-ar="المتابعة إلى البيانات">CONTINUE TO DETAILS</span>
+                                <span aria-hidden="true">→</span>
+                            </button>
+
+                        </div>
+
+                        <div class="booking-step" data-step="1">
+
+                            <div class="booking-form-heading">
+                                <span>02</span>
+                                <div>
+                                    <h3 data-en="LET'S GET TO KNOW YOU."
+                                        data-ar="لنتعرف عليك.">LET'S GET TO KNOW YOU.</h3>
+                                    <p data-en="Enter the main visitor's contact details."
+                                       data-ar="أدخل بيانات التواصل للزائر الرئيسي.">Enter the main visitor's contact details.</p>
+                                </div>
+                            </div>
+
+                            <label class="booking-field-label" for="visitor-name"
+                                   data-en="FULL NAME" data-ar="الاسم الكامل">FULL NAME</label>
+                            <input type="text" id="visitor-name" name="visitor-name"
+                                   placeholder="Your full name" autocomplete="name" required>
+
+                            <label class="booking-field-label" for="visitor-email"
+                                   data-en="EMAIL ADDRESS" data-ar="البريد الإلكتروني">EMAIL ADDRESS</label>
+                            <input type="email" id="visitor-email" name="visitor-email"
+                                   placeholder="name@example.com" autocomplete="email" required>
+
+                            <label class="booking-field-label" for="visitor-phone"
+                                   data-en="PHONE NUMBER" data-ar="رقم الهاتف">PHONE NUMBER</label>
+                            <input type="tel" id="visitor-phone" name="visitor-phone"
+                                   placeholder="+20" autocomplete="tel" required>
+
+                            <label class="booking-field-label" for="visitor-notes"
+                                   data-en="SPECIAL REQUIREMENTS (OPTIONAL)"
+                                   data-ar="متطلبات خاصة (اختياري)">SPECIAL REQUIREMENTS (OPTIONAL)</label>
+                            <textarea id="visitor-notes" name="visitor-notes" rows="4"
+                                      placeholder="Let us know if you have any special requirements."></textarea>
+
+                            <label class="booking-checkbox">
+                                <input type="checkbox" id="booking-terms" required>
+                                <span data-en="I have reviewed my booking details and understand that this is a booking request."
+                                      data-ar="راجعت تفاصيل الحجز وأدرك أن هذا طلب حجز يحتاج إلى تأكيد.">
+                                    I have reviewed my booking details and understand that this is a booking request.
+                                </span>
+                            </label>
+
+                            <div class="booking-note" id="booking-details-error" role="alert"></div>
+
+                            <div class="booking-navigation-buttons">
+                                <button type="button" class="booking-secondary-button" data-back="0">
+                                    <span aria-hidden="true">←</span>
+                                    <span data-en="BACK" data-ar="رجوع">BACK</span>
+                                </button>
+                                <button type="button" class="booking-primary-button" id="booking-to-review">
+                                    <span data-en="REVIEW BOOKING" data-ar="مراجعة الحجز">REVIEW BOOKING</span>
+                                    <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="booking-step" data-step="2">
+
+                            <div class="booking-form-heading">
+                                <span>03</span>
+                                <div>
+                                    <h3 data-en="REVIEW YOUR VISIT."
+                                        data-ar="راجع تفاصيل زيارتك.">REVIEW YOUR VISIT.</h3>
+                                    <p data-en="Check your selected tickets and visitor details."
+                                       data-ar="تحقق من التذاكر المختارة وبيانات الزائر.">Check your selected tickets and visitor details.</p>
+                                </div>
+                            </div>
+
+                            <div class="booking-review" id="booking-review"></div>
+
+                            <div class="booking-demo-notice">
+                                <strong data-en="BOOKING REQUEST"
+                                        data-ar="طلب حجز">BOOKING REQUEST</strong>
+                                <p data-en="Your details will be prepared as a booking request. A reservation is not confirmed until availability and payment are verified through an official booking service."
+                                   data-ar="سيتم تجهيز بياناتك كطلب حجز. لا يعتبر الحجز مؤكدًا حتى يتم التحقق من التوافر والدفع عبر خدمة حجز رسمية.">
+                                    Your details will be prepared as a booking request. A reservation is not confirmed until availability and payment are verified through an official booking service.
+                                </p>
+                            </div>
+
+                            <div class="booking-navigation-buttons">
+                                <button type="button" class="booking-secondary-button" data-back="1">
+                                    <span aria-hidden="true">←</span>
+                                    <span data-en="BACK" data-ar="رجوع">BACK</span>
+                                </button>
+                                <button type="submit" class="booking-primary-button" id="booking-confirm">
+                                    <span data-en="SUBMIT BOOKING REQUEST"
+                                          data-ar="إرسال طلب الحجز">SUBMIT BOOKING REQUEST</span>
+                                    <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+
+                <aside class="booking-summary">
+
+                    <div class="booking-summary-top">
+                        <span class="booking-eyebrow"
+                              data-en="YOUR BOOKING"
+                              data-ar="حجزك">YOUR BOOKING</span>
+                        <h3 data-en="THE DETAILS." data-ar="التفاصيل.">THE DETAILS.</h3>
+                    </div>
+
+                    <div class="booking-summary-image">
+                        <img src="assets/images/booking-family.webp"
+                             alt="Family wildlife experience" loading="lazy">
+                    </div>
+
+                    <div class="booking-summary-detail">
+                        <span data-en="VISIT DATE" data-ar="تاريخ الزيارة">VISIT DATE</span>
+                        <strong id="summary-date">Not selected</strong>
+                    </div>
+
+                    <div class="booking-summary-detail">
+                        <span data-en="ARRIVAL TIME" data-ar="وقت الوصول">ARRIVAL TIME</span>
+                        <strong id="summary-time">09:00 AM</strong>
+                    </div>
+
+                    <div class="booking-summary-detail">
+                        <span data-en="VISITORS" data-ar="الزوار">VISITORS</span>
+                        <strong id="summary-visitors">0</strong>
+                    </div>
+
+                    <div class="booking-summary-detail">
+                        <span data-en="EXTRAS" data-ar="الإضافات">EXTRAS</span>
+                        <strong id="summary-extras">0</strong>
+                    </div>
+
+                    <div class="booking-summary-total">
+                        <span data-en="ESTIMATED TOTAL" data-ar="الإجمالي التقديري">ESTIMATED TOTAL</span>
+                        <strong id="summary-total">0 EGP</strong>
+                    </div>
+
+                    <p class="booking-summary-disclaimer"
+                       data-en="Prices and availability are subject to confirmation."
+                       data-ar="تخضع الأسعار والتوافر للتأكيد.">
+                        Prices and availability are subject to confirmation.
+                    </p>
+
+                </aside>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-before" id="before-you-go">
+        <div class="booking-container">
+
+            <span class="booking-eyebrow booking-dark-eyebrow"
+                  data-en="03 / BEFORE YOU GO"
+                  data-ar="٠٣ / قبل زيارتك">03 / BEFORE YOU GO</span>
+
+            <h2 class="booking-display"
+                data-en="A LITTLE<br>PREPARATION."
+                data-ar="استعداد<br>بسيط.">A LITTLE<br>PREPARATION.</h2>
+
+            <div class="booking-info-grid">
+
+                <article>
+                    <div class="booking-info-icon">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M24 13V24L31 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="ARRIVE PREPARED." data-ar="استعد لوصولك.">ARRIVE PREPARED.</h3>
+                    <p data-en="Plan your arrival in advance and allow enough time to explore."
+                       data-ar="خطط لوصولك مسبقًا وخصص وقتًا كافيًا للاستكشاف.">Plan your arrival in advance and allow enough time to explore.</p>
+                </article>
+
+                <article>
+                    <div class="booking-info-icon">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 5L39 11V22C39 32 33 39 24 43C15 39 9 32 9 22V11L24 5Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M17 24L22 29L32 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="RESPECT WILDLIFE." data-ar="احترم الحياة البرية.">RESPECT WILDLIFE.</h3>
+                    <p data-en="Follow animal welfare guidelines and respect the animals and their habitats."
+                       data-ar="اتبع إرشادات رعاية الحيوانات واحترم الحيوانات وموائلها دائمًا.">Follow animal welfare guidelines and respect the animals and their habitats.</p>
+                </article>
+
+                <article>
+                    <div class="booking-info-icon">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M8 14H40V38H8V14Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M15 14V9M33 14V9M8 21H40M17 29H23M17 34H30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="KEEP YOUR DETAILS." data-ar="احتفظ ببياناتك.">KEEP YOUR DETAILS.</h3>
+                    <p data-en="Keep your booking reference and visitor details accessible."
+                       data-ar="احتفظ برقم طلب الحجز وبيانات الزائر في مكان يسهل الوصول إليه.">Keep your booking reference and visitor details accessible.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-faq">
+        <div class="booking-container booking-faq-layout">
+
+            <div>
+                <span class="booking-eyebrow booking-dark-eyebrow"
+                      data-en="04 / GOOD TO KNOW"
+                      data-ar="٠٤ / معلومات مهمة">04 / GOOD TO KNOW</span>
+
+                <h2 class="booking-display"
+                    data-en="QUESTIONS?<br>WE'VE GOT YOU."
+                    data-ar="لديك أسئلة؟<br>نحن هنا لمساعدتك.">QUESTIONS?<br>WE'VE GOT YOU.</h2>
+            </div>
+
+            <div class="booking-faq-list">
+
+                <article class="booking-faq-item">
+                    <button type="button" class="booking-faq-question" aria-expanded="false">
+                        <span data-en="Can I book tickets in advance?"
+                              data-ar="هل يمكنني حجز التذاكر مسبقًا؟">Can I book tickets in advance?</span>
+                        <span class="booking-faq-plus"></span>
+                    </button>
+                    <div class="booking-faq-answer" hidden>
+                        <p data-en="Advance booking availability and reservation procedures should be confirmed through the zoo's official channels."
+                           data-ar="يرجى التأكد من إمكانية الحجز المسبق وإجراءاته عبر القنوات الرسمية للحديقة.">Advance booking availability and reservation procedures should be confirmed through the zoo's official channels.</p>
+                    </div>
+                </article>
+
+                <article class="booking-faq-item">
+                    <button type="button" class="booking-faq-question" aria-expanded="false">
+                        <span data-en="Are ticket prices fixed?"
+                              data-ar="هل أسعار التذاكر ثابتة؟">Are ticket prices fixed?</span>
+                        <span class="booking-faq-plus"></span>
+                    </button>
+                    <div class="booking-faq-answer" hidden>
+                        <p data-en="Displayed prices are indicative and may change. Please verify the current rates before your visit."
+                           data-ar="الأسعار المعروضة استرشادية وقد تتغير. يرجى التأكد من الأسعار الحالية قبل الزيارة.">Displayed prices are indicative and may change. Please verify the current rates before your visit.</p>
+                    </div>
+                </article>
+
+                <article class="booking-faq-item">
+                    <button type="button" class="booking-faq-question" aria-expanded="false">
+                        <span data-en="When is my booking confirmed?"
+                              data-ar="متى يتم تأكيد حجزي؟">When is my booking confirmed?</span>
+                        <span class="booking-faq-plus"></span>
+                    </button>
+                    <div class="booking-faq-answer" hidden>
+                        <p data-en="A booking is confirmed only after availability and any required payment have been verified through an official booking service."
+                           data-ar="يتم تأكيد الحجز بعد التحقق من التوافر وإتمام أي مدفوعات مطلوبة عبر خدمة حجز رسمية.">A booking is confirmed only after availability and any required payment have been verified through an official booking service.</p>
+                    </div>
+                </article>
+
+                <article class="booking-faq-item">
+                    <button type="button" class="booking-faq-question" aria-expanded="false">
+                        <span data-en="Can children visit the zoo?"
+                              data-ar="هل يمكن للأطفال زيارة الحديقة؟">Can children visit the zoo?</span>
+                        <span class="booking-faq-plus"></span>
+                    </button>
+                    <div class="booking-faq-answer" hidden>
+                        <p data-en="Children can be included in your visit plans. Please check the zoo's official admission conditions."
+                           data-ar="يمكن إضافة الأطفال إلى خطة زيارتك. يرجى مراجعة شروط الدخول الرسمية للحديقة.">Children can be included in your visit plans. Please check the zoo's official admission conditions.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-closing">
+        <img src="assets/images/booking-tiger.webp"
+             alt=""
+             class="booking-closing-image"
+             loading="lazy">
+
+        <div class="booking-closing-overlay"></div>
+
+        <div class="booking-container booking-closing-content">
+            <span class="booking-eyebrow"
+                  data-en="YOUR NEXT CHAPTER STARTS HERE"
+                  data-ar="فصلك القادم يبدأ هنا">YOUR NEXT CHAPTER STARTS HERE</span>
+
+            <h2 data-en="YOUR ADVENTURE<br>AWAITS."
+                data-ar="مغامرتك<br>تنتظرك.">YOUR ADVENTURE<br>AWAITS.</h2>
+
+            <a href="index.html#animals" class="booking-closing-link">
+                <span data-en="MEET THE WILDLIFE"
+                      data-ar="تعرف على الحياة البرية">MEET THE WILDLIFE</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="booking-confirmation" id="booking-confirmation" hidden>
+        <div class="booking-confirmation-card">
+
+            <div class="booking-confirmation-mark">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M9 25L19 35L39 13" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <span class="booking-eyebrow booking-dark-eyebrow"
+                  data-en="BOOKING REQUEST SUMMARY"
+                  data-ar="ملخص طلب الحجز">BOOKING REQUEST SUMMARY</span>
+
+            <h2 data-en="YOUR VISIT IS ONE STEP CLOSER."
+                data-ar="أصبحت زيارتك أقرب.">YOUR VISIT IS ONE STEP CLOSER.</h2>
+
+            <p data-en="Your visit details are ready. Keep your reference for follow-up."
+               data-ar="بيانات زيارتك جاهزة. احتفظ بالرقم المرجعي للمتابعة.">
+                Your visit details are ready. Keep your reference for follow-up.
+            </p>
+
+            <div class="booking-ticket-preview" id="booking-ticket-preview"></div>
+
+            <div class="booking-confirmation-actions">
+                <button type="button" class="booking-primary-button" id="booking-print">
+                    <span data-en="PRINT BOOKING SUMMARY"
+                          data-ar="طباعة ملخص الحجز">PRINT BOOKING SUMMARY</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M7 8V3H17V8M7 17H5C3.9 17 3 16.1 3 15V11C3 9.9 3.9 9 5 9H19C20.1 9 21 9.9 21 11V15C21 16.1 20.1 17 19 17H17M7 14H17V21H7V14Z"
+                              stroke="currentColor" stroke-width="1.5"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="booking-secondary-button" id="booking-new">
+                    <span data-en="START A NEW BOOKING"
+                          data-ar="ابدأ حجزًا جديدًا">START A NEW BOOKING</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer id="site-footer" data-root="./"></footer>
+
+</body>
+</html>

@@ -1,5 +1,4 @@
 
-
 (() => {
     "use strict";
 
@@ -8,8 +7,6 @@
     if (!header) return;
 
     const root = header.dataset.root || "./";
-
-    /* Navigation Data */
 
     const pages = [
         {
@@ -46,8 +43,6 @@
         { en: "Flamingo", ar: "الفلامنجو", id: "flamingo" },
         { en: "Vulture", ar: "النسر المصري", id: "vulture" }
     ];
-
-    /* SVG Icons */
 
     const icons = {
         chevron: `
@@ -86,8 +81,6 @@
         `
     };
 
-    /* Reusable Link Generator */
-
     function createLink(item, className = "") {
         return `
             <a class="${className}"
@@ -106,8 +99,6 @@
             url: `animals/${animal.id}.html`
         })
     );
-
-    /* Render Header */
 
     header.classList.add("site-header");
 
@@ -152,6 +143,13 @@
             </nav>
 
             <div class="nav-actions">
+
+                <a href="${root}booking.html"
+                   class="nav-booking-link"
+                   data-en="BOOK TICKETS"
+                   data-ar="احجز التذاكر">
+                    BOOK TICKETS
+                </a>
 
                 <button class="language-switch"
                         type="button"
@@ -242,6 +240,12 @@
                         createLink(page, "drawer-link")
                     ).join("")}
 
+                    ${createLink({
+                        en: "Book Tickets",
+                        ar: "احجز التذاكر",
+                        url: "booking.html"
+                    }, "drawer-link drawer-booking-link")}
+
                 </nav>
 
                 <div class="drawer-footer">
@@ -255,8 +259,6 @@
 
         </dialog>
     `;
-
-    /* Sticky Navigation */
 
     function updateHeader() {
         header.classList.toggle(
@@ -272,8 +274,6 @@
     );
 
     updateHeader();
-
-    /* Desktop Dropdown */
 
     const dropdown = header.querySelector(".nav-dropdown");
     const trigger = header.querySelector(".dropdown-trigger");
@@ -316,8 +316,6 @@
             trigger.focus();
         }
     });
-
-    /* Mobile Navigation */
 
     const menuToggle = header.querySelector(".menu-toggle");
     const drawer = header.querySelector(".mobile-drawer");
@@ -375,8 +373,6 @@
         }
     });
 
-    /* Active Page Detection */
-
     function normalizePath(path) {
         return path
             .replace(/\/index\.html$/, "/")
@@ -396,8 +392,6 @@
             link.setAttribute("aria-current", "page");
         }
     });
-
-    /* Language Switching */
 
     const languageButton = header.querySelector(
         ".language-switch"
@@ -460,8 +454,7 @@
                 language
             );
         } catch {
-            // Language switching remains available
-            // when browser storage is disabled.
+
         }
 
         document.dispatchEvent(

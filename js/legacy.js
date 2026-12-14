@@ -271,7 +271,7 @@
         gsap.registerPlugin(ScrollTrigger);
 
         gsap.from(".legacy-hero-image", {
-            scale: 1.12,
+            scale: 1.04,
             duration: 1.8,
             ease: "power2.out"
         });
@@ -294,7 +294,7 @@
         );
 
         gsap.to(".legacy-hero-image", {
-            yPercent: 12,
+            yPercent: 6,
             ease: "none",
             scrollTrigger: {
                 trigger: ".legacy-hero",
