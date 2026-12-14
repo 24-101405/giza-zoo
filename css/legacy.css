@@ -1,0 +1,1081 @@
+.legacy-page {
+    --legacy-cream: #f6f3e9;
+    --legacy-green: #263b24;
+    --legacy-orange: #c65d32;
+    --legacy-yellow: #ddb75c;
+    --legacy-peach: #dca17d;
+    background: var(--legacy-cream);
+    color: var(--legacy-green);
+    font-family: "Manrope", sans-serif;
+    overflow: clip;
+}
+
+.legacy-page *,
+.legacy-page *::before,
+.legacy-page *::after {
+    box-sizing: border-box;
+}
+
+.legacy-page h1,
+.legacy-page h2,
+.legacy-page h3,
+.legacy-page p,
+.legacy-page figure {
+    margin: 0;
+}
+
+.legacy-page img {
+    display: block;
+    width: 100%;
+}
+
+.legacy-page button,
+.legacy-page input {
+    font: inherit;
+}
+
+.legacy-page button {
+    cursor: pointer;
+}
+
+.legacy-page a {
+    text-decoration: none;
+}
+
+.legacy-page section {
+    scroll-margin-top: 110px;
+}
+
+.legacy-container {
+    width: 87.5%;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.legacy-section {
+    padding-block: clamp(60px, 6.25vw, 110px);
+}
+
+.legacy-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px !important;
+}
+
+.legacy-display {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(54px, 10vw, 180px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.045em;
+}
+
+.legacy-display span {
+    display: block;
+}
+
+.legacy-accent {
+    color: var(--legacy-orange);
+}
+
+.legacy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 56px;
+    padding: 14px 30px;
+    border-radius: 60px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.legacy-button-peach {
+    background: var(--legacy-peach);
+    color: var(--legacy-green);
+}
+
+.legacy-button:hover {
+    background: var(--legacy-green);
+    color: var(--legacy-cream);
+    transform: translateY(-4px);
+}
+
+.legacy-button span:last-child {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.legacy-button:hover span:last-child {
+    transform: translate(3px, -3px);
+}
+
+.legacy-page button:focus-visible,
+.legacy-page a:focus-visible,
+.legacy-page input:focus-visible {
+    outline: 3px solid var(--legacy-orange);
+    outline-offset: 5px;
+}
+
+.legacy-hero {
+    position: relative;
+    min-height: 815px;
+    height: 100svh;
+    max-height: 1150px;
+    color: var(--legacy-cream);
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.legacy-hero-image,
+.legacy-hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.legacy-hero-image {
+    object-fit: cover;
+    z-index: -2;
+}
+
+.legacy-hero-overlay {
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 65%),
+        rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.legacy-hero-content {
+    position: relative;
+    min-height: inherit;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 155px 42px;
+}
+
+.legacy-hero-intro {
+    position: absolute;
+    top: 175px;
+    inset-inline-start: 0;
+    max-width: 300px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.legacy-scroll {
+    position: absolute;
+    top: 158px;
+    inset-inline-end: 0;
+    color: inherit;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.legacy-scroll::after {
+    content: "↓";
+    margin-inline-start: 12px;
+    font-size: 20px;
+}
+
+.legacy-hero-heading {
+    width: 70%;
+    margin-inline-start: auto;
+}
+
+.legacy-hero-heading h1 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(75px, 10vw, 170px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.05em;
+}
+
+.legacy-hero .legacy-button {
+    align-self: flex-end;
+    margin-top: auto;
+}
+
+.legacy-birth-layout {
+    display: grid;
+    grid-template-columns: 58% 1fr;
+    gap: 3.5%;
+    align-items: center;
+}
+
+.legacy-taped-photo {
+    position: relative;
+}
+
+.legacy-taped-photo img {
+    aspect-ratio: 1.86;
+    object-fit: cover;
+    box-shadow: 0 5px 12px #00000022;
+}
+
+.legacy-taped-photo::before,
+.legacy-taped-photo::after {
+    content: "";
+    position: absolute;
+    width: 112px;
+    height: 40px;
+    background: var(--legacy-orange);
+    transform: rotate(-28deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.legacy-taped-photo::before {
+    top: -10px;
+    left: -30px;
+}
+
+.legacy-taped-photo::after {
+    bottom: -8px;
+    right: -25px;
+}
+
+.legacy-tape-yellow::before,
+.legacy-tape-yellow::after {
+    background: var(--legacy-yellow);
+}
+
+.legacy-birth-copy h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(40px, 5vw, 82px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.045em;
+    margin-bottom: 20px;
+}
+
+.legacy-birth-copy > p:last-child,
+.legacy-botanical-copy,
+.legacy-future-copy {
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.legacy-year {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(150px, 24.9vw, 400px);
+    line-height: 1.1;
+    letter-spacing: 0.07em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--legacy-green);
+    text-align: end;
+    margin-top: 12px;
+}
+
+.legacy-heading-indent {
+    margin-inline-start: 25%;
+}
+
+.legacy-timeline-layout {
+    display: grid;
+    grid-template-columns: 58% 1fr;
+    align-items: start;
+    gap: 6%;
+    margin-top: 55px;
+}
+
+.legacy-timeline-story {
+    padding: 18px;
+}
+
+.legacy-timeline-story img {
+    aspect-ratio: 1.55;
+}
+
+.legacy-timeline-copy {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.legacy-timeline-copy h3 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(32px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+}
+
+.legacy-timeline-copy p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.legacy-timeline-path {
+    position: relative;
+    min-height: 440px;
+}
+
+.legacy-path-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.legacy-year-button {
+    position: absolute;
+    width: clamp(75px, 9vw, 120px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 5px solid var(--legacy-cream);
+    outline: 1px solid var(--legacy-green);
+    border-radius: 50%;
+    background: var(--legacy-green);
+    color: white;
+    font-size: clamp(18px, 2.5vw, 32px) !important;
+    font-weight: 700 !important;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.legacy-year-button[data-year="0"] {
+    top: 0;
+    left: 3%;
+}
+
+.legacy-year-button[data-year="1"] {
+    top: 0;
+    right: 3%;
+}
+
+.legacy-year-button[data-year="2"] {
+    top: 29%;
+    right: 14%;
+}
+
+.legacy-year-button[data-year="3"] {
+    top: 54%;
+    left: 15%;
+}
+
+.legacy-year-button[data-year="4"] {
+    bottom: 0;
+    right: 0;
+    font-size: clamp(15px, 1.9vw, 24px) !important;
+}
+
+.legacy-year-button.is-active,
+.legacy-year-button:hover {
+    background: var(--legacy-orange);
+    transform: scale(1.06);
+}
+
+.legacy-timeline-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.legacy-timeline-controls button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--legacy-green);
+    background: transparent;
+    color: var(--legacy-green);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.legacy-timeline-controls button:hover:not(:disabled) {
+    background: var(--legacy-green);
+    color: white;
+}
+
+.legacy-timeline-controls button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.legacy-timeline-controls svg {
+    width: 22px;
+    height: 22px;
+}
+
+.legacy-landmarks-heading {
+    position: relative;
+}
+
+.legacy-stamp {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    width: 145px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--legacy-orange);
+    border-radius: 50%;
+    color: var(--legacy-orange);
+    font-size: 15px;
+    text-align: center;
+    padding: 24px;
+    transform: rotate(16deg);
+}
+
+.legacy-landmark-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    margin-top: 45px;
+}
+
+.legacy-landmark-card {
+    position: relative;
+}
+
+.legacy-landmark-card:nth-child(1) {
+    margin-top: 20px;
+}
+
+.legacy-landmark-card:nth-child(2) {
+    margin-top: 125px;
+    z-index: 2;
+}
+
+.legacy-landmark-image {
+    overflow: hidden;
+    box-shadow: 0 5px 12px #00000025;
+}
+
+.legacy-landmark-image img {
+    aspect-ratio: 1.15;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.legacy-landmark-card:hover img {
+    transform: scale(1.06);
+}
+
+.legacy-landmark-card h3,
+.legacy-polaroid figcaption {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(22px, 2.5vw, 40px);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0.035em;
+    color: #947026;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.legacy-landmark-card p {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 340px;
+}
+
+.legacy-botanical-image {
+    margin-top: 28px;
+    overflow: hidden;
+}
+
+.legacy-botanical-image img {
+    aspect-ratio: 2.22;
+    object-fit: cover;
+    transform: scale(1.08);
+}
+
+.legacy-botanical-copy {
+    max-width: 355px;
+    margin-inline-start: auto !important;
+    margin-top: 20px !important;
+}
+
+.legacy-future-heading {
+    font-size: clamp(45px, 7.65vw, 130px);
+}
+
+.legacy-future-gallery {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    margin-top: 45px;
+}
+
+.legacy-polaroid {
+    background: white;
+    padding: 26px 26px 18px;
+    box-shadow: 0 5px 12px #00000025;
+}
+
+.legacy-polaroid img {
+    aspect-ratio: 1.57;
+    object-fit: cover;
+}
+
+.legacy-past {
+    grid-column: 1 / 7;
+    grid-row: 1;
+    transform: rotate(-2deg);
+}
+
+.legacy-vision {
+    grid-column: 6 / 13;
+    grid-row: 1;
+    margin-top: 175px !important;
+    transform: rotate(2deg);
+    z-index: 2;
+}
+
+.legacy-future-values {
+    grid-column: 7 / 13;
+    grid-row: 1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 10px 0 25px;
+    font-size: 16px;
+    color: #586553;
+}
+
+.legacy-future-copy {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    align-self: end;
+    padding-bottom: 10px;
+}
+
+.legacy-concept-label {
+    text-align: end;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #586553;
+    margin-top: 35px !important;
+}
+
+.legacy-comparison {
+    margin-top: 55px;
+}
+
+.legacy-comparison-stage {
+    --comparison: 50%;
+    position: relative;
+    aspect-ratio: 2.2;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.legacy-comparison-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.legacy-comparison-before {
+    clip-path: inset(0 calc(100% - var(--comparison)) 0 0);
+}
+
+.legacy-comparison-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--comparison);
+    width: 3px;
+    background: white;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.legacy-comparison-divider::after {
+    content: "‹ ›";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: var(--legacy-cream);
+    color: var(--legacy-green);
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 3px 15px #00000030;
+}
+
+.legacy-comparison-stage input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    direction: ltr;
+}
+
+.legacy-comparison-stage:focus-within {
+    outline: 3px solid var(--legacy-orange);
+    outline-offset: 5px;
+}
+
+.legacy-comparison-label {
+    position: absolute;
+    top: 20px;
+    background: var(--legacy-cream);
+    color: var(--legacy-green);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.legacy-before-label {
+    left: 20px;
+}
+
+.legacy-after-label {
+    right: 20px;
+}
+
+.legacy-comparison-instruction {
+    text-align: center;
+    margin-top: 16px !important;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.legacy-closing {
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+
+.legacy-closing-stage {
+    position: relative;
+    min-height: 585px;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    color: var(--legacy-cream);
+    overflow: hidden;
+}
+
+.legacy-closing-stage > img,
+.legacy-closing-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.legacy-closing-stage > img {
+    object-fit: cover;
+    z-index: -2;
+}
+
+.legacy-closing-overlay {
+    background: linear-gradient(90deg, #00000099, #00000015);
+    z-index: -1;
+}
+
+.legacy-closing-content {
+    padding-block: 60px;
+}
+
+.legacy-closing-content h2 {
+    max-width: 72%;
+    font-size: clamp(55px, 7.65vw, 130px);
+}
+
+.legacy-closing-content p {
+    max-width: 355px;
+    font-size: 18px;
+    line-height: 1.65;
+    margin-top: 30px;
+}
+
+.legacy-closing-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+html[dir="rtl"] .legacy-page {
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+}
+
+html[dir="rtl"] .legacy-page h1,
+html[dir="rtl"] .legacy-page h2,
+html[dir="rtl"] .legacy-page h3,
+html[dir="rtl"] .legacy-polaroid figcaption {
+    font-family: "Cairo", sans-serif;
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+html[dir="rtl"] .legacy-timeline-controls svg {
+    transform: rotate(180deg);
+}
+
+html[dir="rtl"] .legacy-closing-overlay {
+    background: linear-gradient(270deg, #00000099, #00000015);
+}
+
+@media (min-width: 1600px) {
+    .legacy-hero-intro {
+        max-width: 380px;
+    }
+
+    .legacy-timeline-path {
+        min-height: 520px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .legacy-hero {
+        min-height: 740px;
+    }
+
+    .legacy-hero-intro {
+        max-width: 230px;
+        font-size: 15px;
+    }
+
+    .legacy-timeline-path {
+        min-height: 360px;
+    }
+
+    .legacy-landmark-card:nth-child(2) {
+        margin-top: 85px;
+    }
+
+    .legacy-stamp {
+        width: 100px;
+        font-size: 11px;
+        padding: 15px;
+    }
+
+    .legacy-future-copy {
+        font-size: 15px;
+    }
+
+    .legacy-polaroid {
+        padding: 18px;
+    }
+
+    .legacy-vision {
+        margin-top: 145px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .legacy-container {
+        width: 90%;
+    }
+
+    .legacy-section {
+        padding-block: 55px;
+    }
+
+    .legacy-hero {
+        min-height: 680px;
+        max-height: 900px;
+    }
+
+    .legacy-hero-content {
+        justify-content: flex-start;
+        padding-top: 160px;
+        padding-bottom: 35px;
+    }
+
+    .legacy-hero-intro {
+        position: static;
+        max-width: 260px;
+        margin-bottom: 35px !important;
+    }
+
+    .legacy-scroll {
+        display: none;
+    }
+
+    .legacy-hero-heading {
+        width: 100%;
+        margin: 0;
+    }
+
+    .legacy-hero-heading h1 {
+        font-size: clamp(60px, 11vw, 90px);
+    }
+
+    .legacy-display {
+        font-size: clamp(42px, 9.5vw, 75px);
+    }
+
+    .legacy-birth-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .legacy-taped-photo {
+        margin-inline: 12px;
+    }
+
+    .legacy-taped-photo::before,
+    .legacy-taped-photo::after {
+        width: 70px;
+        height: 25px;
+    }
+
+    .legacy-taped-photo::before {
+        left: -16px;
+    }
+
+    .legacy-taped-photo::after {
+        right: -16px;
+    }
+
+    .legacy-birth-copy h2 {
+        font-size: 42px;
+    }
+
+    .legacy-year {
+        font-size: 29vw;
+        -webkit-text-stroke-width: 1px;
+        margin-top: 25px;
+    }
+
+    .legacy-heading-indent {
+        margin-inline-start: 8%;
+    }
+
+    .legacy-timeline-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 35px;
+    }
+
+    .legacy-timeline-story {
+        padding: 0;
+    }
+
+    .legacy-timeline-navigation {
+        width: 100%;
+        max-width: 440px;
+        margin-inline: auto;
+    }
+
+    .legacy-timeline-path {
+        min-height: 320px;
+    }
+
+    .legacy-year-button {
+        width: 78px;
+    }
+
+    .legacy-timeline-controls {
+        justify-content: center;
+    }
+
+    .legacy-stamp {
+        display: none;
+    }
+
+    .legacy-landmark-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 30px;
+    }
+
+    .legacy-landmark-card:nth-child(1) {
+        margin-top: 12px;
+    }
+
+    .legacy-landmark-card:nth-child(2) {
+        margin-top: 45px;
+    }
+
+    .legacy-landmark-image img {
+        aspect-ratio: 0.8;
+    }
+
+    .legacy-landmark-card h3 {
+        font-size: clamp(14px, 3.6vw, 24px);
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+        margin-top: 12px;
+    }
+
+    .legacy-landmark-card p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .legacy-botanical-image img {
+        aspect-ratio: 1.2;
+    }
+
+    .legacy-botanical-copy {
+        max-width: 100%;
+    }
+
+    .legacy-future-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .legacy-polaroid {
+        width: 90%;
+        padding: 14px;
+    }
+
+    .legacy-vision {
+        margin-top: -12px !important;
+        align-self: flex-end;
+    }
+
+    .legacy-future-values {
+        order: 3;
+        padding: 0;
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .legacy-future-copy {
+        order: 4;
+        font-size: 16px;
+    }
+
+    .legacy-comparison-stage {
+        aspect-ratio: 1.2;
+    }
+
+    .legacy-comparison-label {
+        top: 12px;
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+
+    .legacy-before-label {
+        left: 10px;
+    }
+
+    .legacy-after-label {
+        right: 10px;
+    }
+
+    .legacy-closing-stage {
+        min-height: 520px;
+    }
+
+    .legacy-closing-content h2 {
+        max-width: 100%;
+        font-size: clamp(46px, 10vw, 72px);
+    }
+
+    .legacy-button {
+        font-size: 15px;
+        min-height: 48px;
+        padding: 12px 22px;
+    }
+
+    .legacy-birth-copy > p:last-child,
+    .legacy-botanical-copy,
+    .legacy-timeline-copy p,
+    .legacy-closing-content p {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .legacy-page *,
+    .legacy-page *::before,
+    .legacy-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.legacy-hero {
+    height: 100svh;
+    min-height: 650px;
+    max-height: none;
+}
+
+.legacy-hero-image {
+    inset: -10% 0;
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+}
+
+.legacy-hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.15)
+    );
+}
+
+.legacy-hero-content {
+    min-height: 0;
+    height: 100%;
+    padding-top: 140px;
+    padding-bottom: 40px;
+    justify-content: center;
+}
+
+.legacy-hero-heading {
+    width: 72%;
+}
+
+.legacy-hero-heading h1 {
+    font-size: clamp(65px, 8.5vw, 144px);
+    line-height: 1.05;
+    letter-spacing: 0.025em;
+}
+
+.legacy-hero .legacy-button {
+    margin-top: 30px;
+}
+
+.legacy-hero-intro {
+    top: 160px;
+    max-width: 20%;
+}
+
+@media (max-width: 767px) {
+    .legacy-hero {
+        min-height: 650px;
+    }
+
+    .legacy-hero-heading {
+        width: 100%;
+    }
+
+    .legacy-hero-heading h1 {
+        font-size: clamp(42px, 10.5vw, 75px);
+    }
+
+    .legacy-hero-intro {
+        position: static;
+        max-width: 85%;
+    }
+
+    .legacy-hero-content {
+        padding-top: 120px;
+    }
+}
