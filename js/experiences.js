@@ -266,7 +266,7 @@
         {
             en: "WILD EGYPT EXPEDITION.",
             ar: "رحلة براري مصر.",
-            image: "image-61.jpg",
+            image: "image 61.jpg",
             target: "habitats.html#wild-egypt",
             description: {
                 en: "Discover the rocky desert and learn how remarkable species survive within Egypt's arid landscapes.",

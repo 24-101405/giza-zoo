@@ -121,7 +121,7 @@
         {
             en: "Wild Egypt Expedition",
             ar: "رحلة براري مصر",
-            image: "image-61.jpg"
+            image: "image 61.jpg"
         }
     ];
 

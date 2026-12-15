@@ -18,8 +18,8 @@
     const experience = [
         ["Augmented Reality", "الواقع المعزز", "experiences.html#ar"],
         ["Virtual Reality", "الواقع الافتراضي", "experiences.html#vr"],
-        ["3D Explorer", "استكشاف ثلاثي الأبعاد", "experiences.html#3d"],
-        ["Digital Field Guide", "الدليل الرقمي", "experiences.html#field-guide"]
+        ["3D Explorer", "استكشاف ثلاثي الأبعاد", "experiences.html#ar-preview"],
+        ["Digital Field Guide", "الدليل الرقمي", "experiences.html#ar"]
     ];
 
     function renderLinks(items) {
@@ -108,7 +108,7 @@
                 </p>
 
                 <a class="back-to-top"
-                   href="#main-content"
+                   href="#site-header"
                    data-en="Back to Top"
                    data-ar="العودة إلى الأعلى">
                     Back to Top
