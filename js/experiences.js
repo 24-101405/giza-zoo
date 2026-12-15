@@ -522,8 +522,9 @@ updateModelMotion();
 
         previewFact.textContent = animal.fact[lang];
 
-        profileLink.href = `animals/${animal.slug}.html`;
+        profileLink.href = `animal.html?id=${animal.slug}`;
 
+        
         document.querySelectorAll(".xr-animal-card")
             .forEach((card, index) => {
                 const active = index === selectedAnimal;

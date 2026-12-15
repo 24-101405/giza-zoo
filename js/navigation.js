@@ -33,18 +33,20 @@
         }
     ];
 
-    const animals = [
-        { en: "Lion", ar: "الأسد", id: "lion" },
-        { en: "Elephant", ar: "الفيل", id: "elephant" },
-        { en: "Giraffe", ar: "الزرافة", id: "giraffe" },
-        { en: "Tiger", ar: "النمر", id: "tiger" },
-        { en: "Zebra", ar: "الحمار الوحشي", id: "zebra" },
-        { en: "Cheetah", ar: "الفهد", id: "cheetah" },
-        { en: "Lemur", ar: "الليمور", id: "lemur" },
-        { en: "Capybara", ar: "الكابيبارا", id: "capybara" },
-        { en: "Flamingo", ar: "الفلامنجو", id: "flamingo" },
-        { en: "Vulture", ar: "النسر المصري", id: "vulture" }
-    ];
+   
+const animals = [
+    { en: "Lion", ar: "الأسد", id: "lion" },
+    { en: "Elephant", ar: "الفيل", id: "elephant" },
+    { en: "Giraffe", ar: "الزرافة", id: "giraffe" },
+    { en: "Tiger", ar: "النمر", id: "tiger" },
+    { en: "Zebra", ar: "الحمار الوحشي", id: "zebra" },
+    { en: "Hyena", ar: "الضبع", id: "hyena" },
+    { en: "Hippo", ar: "فرس النهر", id: "hippo" },
+    { en: "Capybara", ar: "الكابيبارا", id: "capybara" },
+    { en: "Flamingo", ar: "النحام", id: "flamingo" },
+    { en: "Egyptian Vulture", ar: "الرخمة المصرية", id: "vulture" }
+];
+
 
     const icons = {
         chevron: `
@@ -111,8 +113,7 @@
         createLink({
             en: animal.en,
             ar: animal.ar,
-            url: `animals/${animal.id}.html`
-        })
+            url: `animal.html?id=${animal.id}`})
     );
 
     header.classList.add("site-header");
@@ -319,21 +320,29 @@
             .replace(/\/$/, "");
     }
 
-    function updateActiveLinks() {
-        const currentPath = normalizePath(window.location.pathname);
+   
+function updateActiveLinks() {
+    const currentUrl = new URL(window.location.href);
 
-        header.querySelectorAll("a[href]").forEach(link => {
-            const linkPath = normalizePath(
-                new URL(link.href).pathname
-            );
+    header.querySelectorAll("a[href]").forEach(link => {
+        const linkUrl = new URL(link.href);
 
-            if (linkPath === currentPath) {
-                link.setAttribute("aria-current", "page");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-        });
-    }
+        const samePath =
+            normalizePath(linkUrl.pathname) ===
+            normalizePath(currentUrl.pathname);
+
+        const sameAnimal =
+            linkUrl.searchParams.get("id") ===
+            currentUrl.searchParams.get("id");
+
+        if (samePath && sameAnimal) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
 
     function updateHeader() {
         header.classList.toggle(

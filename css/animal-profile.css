@@ -1,0 +1,1203 @@
+
+:root {
+    --animal-paper: #f6f3e9;
+    --animal-forest: #263b24;
+    --animal-green: #778642;
+    --animal-sage: #a8bb77;
+    --animal-rust: #c65d32;
+    --animal-gold: #ddb75c;
+    --animal-cream: #e7d9bf;
+    --animal-display: "Anton", sans-serif;
+    --animal-body: "Manrope", sans-serif;
+}
+
+.animal-profile-page {
+    background: var(--animal-paper);
+    color: var(--animal-forest);
+    font-family: var(--animal-body);
+    overflow-x: hidden;
+}
+
+.animal-profile-page img {
+    display: block;
+    max-width: 100%;
+}
+
+#animal-profile {
+    width: 100%;
+    overflow: hidden;
+}
+
+.profile-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: var(--animal-display);
+    font-size: 30px;
+}
+
+.profile-wrap {
+    width: min(1120px, calc(100% - 80px));
+    margin-inline: auto;
+}
+
+
+.animal-hero {
+    position: relative;
+    height: min(900px, 100svh);
+    min-height: 760px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.animal-hero-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0 6.2% 6%;
+}
+
+.animal-hero-bg {
+    object-position: center;
+}
+
+.animal-hero-shade {
+    background: linear-gradient(
+        90deg,
+        rgba(19, 35, 20, .55) 0%,
+        rgba(19, 35, 20, .25) 55%,
+        rgba(19, 35, 20, .08) 100%
+    );
+}
+
+.animal-hero-cutout {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    width: 49%;
+    height: 88%;
+    object-fit: contain;
+    object-position: bottom right;
+    z-index: -1;
+}
+
+.animal-hero-topline {
+    position: absolute;
+    top: 29%;
+    left: 6.2%;
+    font-size: 11px;
+    letter-spacing: .14em;
+    z-index: 3;
+}
+
+.animal-hero h1 {
+    position: absolute;
+    top: 34%;
+    left: 6.2%;
+    width: 55%;
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(85px, 10vw, 148px);
+    line-height: .96;
+    letter-spacing: .045em;
+    z-index: 2;
+}
+
+.animal-hero h1 span {
+    display: block;
+}
+
+.animal-hero-bottom {
+    position: absolute;
+    left: 6.2%;
+    right: 6.2%;
+    bottom: 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 4;
+}
+
+.animal-hero-identity {
+    max-width: 45%;
+}
+
+.animal-hero-identity h2 {
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.animal-hero-identity p {
+    font-size: 19px;
+    margin: 0;
+}
+
+.animal-hero-ar {
+    margin-bottom: 3px;
+    white-space: nowrap;
+}
+
+.animal-hero-index {
+    right: 2%;
+    top: 48%;
+    z-index: 3;
+}
+
+@media (max-width: 700px) {
+    .animal-hero {
+        height: 900px;
+        min-height: 850px;
+    }
+
+    .animal-hero-inner {
+        padding: 0 22px 35px;
+    }
+
+    .animal-hero-topline {
+        top: 23%;
+        left: 22px;
+    }
+
+    .animal-hero h1 {
+        top: 32%;
+        left: 22px;
+        width: 88%;
+        font-size: clamp(65px, 15vw, 105px);
+        line-height: .98;
+    }
+
+    .animal-hero-cutout {
+        width: 90%;
+        height: 58%;
+        right: -12%;
+        bottom: 20%;
+    }
+
+    .animal-hero-bottom {
+        left: 22px;
+        right: 22px;
+        bottom: 35px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .animal-hero-identity {
+        max-width: 100%;
+    }
+}
+
+
+.profile-section {
+    padding: 120px 0;
+}
+
+.profile-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    margin: 0 0 20px;
+}
+
+.profile-display {
+    font-family: var(--animal-display);
+    font-size: clamp(65px, 8vw, 98px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.profile-copy {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.profile-intro {
+    padding-top: 80px;
+    padding-bottom: 150px;
+}
+
+.profile-intro-grid {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    align-items: center;
+    gap: 45px;
+    min-height: 620px;
+}
+
+.profile-intro-polaroid {
+    width: 455px;
+    max-width: 100%;
+    justify-self: center;
+    padding: 30px 38px 35px;
+    background: #dededc;
+    box-shadow: 0 4px 4px #00000040;
+    transform: rotate(-1deg);
+}
+
+.profile-intro-polaroid img {
+    width: 100%;
+    height: 443px;
+    object-fit: cover;
+}
+
+.profile-intro-polaroid figcaption {
+    font-family: var(--animal-display);
+    font-size: 19px;
+    letter-spacing: .08em;
+    padding-top: 20px;
+    text-transform: uppercase;
+}
+
+.profile-intro-content {
+    position: relative;
+    margin-left: -65px;
+    z-index: 2;
+}
+
+.profile-intro-content .profile-display {
+    font-size: clamp(65px, 7.7vw, 98px);
+}
+
+.profile-intro-content .profile-copy {
+    max-width: 350px;
+    margin-left: 35px;
+    margin-top: 35px;
+}
+
+.profile-habitat {
+    padding-top: 40px;
+}
+
+.profile-habitat-heading {
+    margin-bottom: 55px;
+    text-align: center;
+}
+
+.profile-habitat-heading .profile-display {
+    white-space: normal;
+}
+
+.profile-habitat-image {
+    width: 100%;
+    height: 645px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-habitat-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-habitat-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: .14em;
+}
+
+.profile-habitat-description {
+    max-width: 735px;
+    margin: 75px auto;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.profile-explore {
+    display: flex;
+    justify-content: center;
+    margin: 50px 0 70px;
+}
+
+.profile-explore a,
+.profile-final-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--animal-forest);
+    color: var(--animal-cream);
+    padding: 17px 32px;
+    border-radius: 56px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.profile-explore a:hover,
+.profile-final-link:hover {
+    background: var(--animal-rust);
+    transform: translateY(-3px);
+}
+
+.profile-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.profile-gallery-card:nth-child(2) {
+    margin-top: 100px;
+}
+
+.profile-gallery-card figure {
+    margin: 0;
+}
+
+.profile-gallery-card img {
+    width: 100%;
+    height: 367px;
+    object-fit: cover;
+}
+
+.profile-gallery-card h3 {
+    font-family: var(--animal-display);
+    font-size: 32px;
+    letter-spacing: .07em;
+    color: var(--animal-rust);
+    margin: 22px 0 12px;
+}
+
+.profile-gallery-card p {
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 0 20px;
+}
+
+.profile-voice {
+    padding-top: 90px;
+    padding-bottom: 130px;
+}
+
+.profile-voice-grid {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.profile-voice-content .profile-display {
+    font-size: clamp(60px, 7.6vw, 98px);
+}
+
+.profile-voice-content blockquote {
+    font-size: 20px;
+    line-height: 1.9;
+    margin: 45px 0 20px;
+}
+
+.profile-voice-image {
+    position: relative;
+    height: 704px;
+}
+
+.profile-voice-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-tape {
+    position: absolute;
+    width: 115px;
+    height: 42px;
+    background: var(--animal-gold);
+    opacity: .8;
+    transform: rotate(-28deg);
+    top: -15px;
+    left: 45%;
+    z-index: 2;
+}
+
+.profile-model-section {
+    padding: 65px 0 115px;
+}
+
+.profile-model-panel {
+    background: #ddb75c38;
+    min-height: 790px;
+    padding: 50px 65px 65px;
+    box-shadow: 0 4px 4px #00000040;
+}
+
+.profile-model-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile-model-heading .profile-display {
+    color: var(--animal-green);
+    font-size: clamp(55px, 7vw, 86px);
+}
+
+.profile-model-layout {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.profile-model-side {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--animal-rust);
+    text-align: center;
+}
+
+.profile-model-frame {
+    position: relative;
+    background: var(--animal-forest);
+    padding: 32px 45px;
+    min-width: 0;
+}
+
+.profile-model-inner {
+    background: #dbdbd3;
+    height: 420px;
+    padding: 12px;
+    position: relative;
+}
+
+.profile-model-inner model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --poster-color: transparent;
+    --progress-bar-color: var(--animal-rust);
+}
+
+.profile-model-label {
+    position: absolute;
+    top: 42px;
+    right: 55px;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--animal-forest);
+    letter-spacing: .1em;
+    pointer-events: none;
+}
+
+.profile-model-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.profile-model-button {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--animal-forest);
+    background: var(--animal-forest);
+    color: var(--animal-paper);
+    font-family: var(--animal-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+
+.profile-model-button:hover {
+    background: var(--animal-rust);
+}
+
+.profile-model-button.secondary {
+    color: var(--animal-forest);
+    background: transparent;
+}
+
+.profile-model-button.secondary:hover {
+    color: var(--animal-paper);
+    background: var(--animal-forest);
+}
+
+.profile-model-status {
+    color: var(--animal-forest);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .12em;
+    margin-top: 20px;
+}
+
+.profile-model-instructions {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 35px;
+}
+
+.profile-conservation {
+    padding: 110px 0 90px;
+    text-align: center;
+}
+
+.profile-conservation h2 {
+    font-family: var(--animal-display);
+    font-size: clamp(65px, 8vw, 98px);
+    line-height: 1.1;
+    color: var(--animal-rust);
+    letter-spacing: .07em;
+}
+
+.profile-conservation p {
+    max-width: 515px;
+    margin: 35px auto;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.profile-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px max(40px, calc((100% - 1120px) / 2));
+    background: var(--animal-forest);
+}
+
+.profile-next a {
+    color: var(--animal-cream);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .2s ease;
+}
+
+.profile-next a:hover {
+    color: var(--animal-gold);
+}
+
+.profile-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.profile-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-piece {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .9s ease;
+}
+
+.hero-piece.is-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[dir="rtl"] .animal-hero-inner {
+    text-align: right;
+}
+
+[dir="rtl"] .animal-hero h1 {
+    left: auto;
+    right: 5.85%;
+    letter-spacing: 0;
+    font-family: "Noto Sans Arabic", sans-serif;
+}
+
+[dir="rtl"] .animal-hero-cutout {
+    right: auto;
+    left: 0;
+}
+
+[dir="rtl"] .animal-hero-topline {
+    left: auto;
+    right: 75px;
+}
+
+[dir="rtl"] .profile-intro-content {
+    margin-left: 0;
+    margin-right: -65px;
+}
+
+[dir="rtl"] .profile-intro-polaroid {
+    transform: rotate(1deg);
+}
+
+[dir="rtl"] .profile-model-layout {
+    grid-template-columns: 1fr 60px;
+}
+
+[dir="rtl"] .profile-model-side {
+    transform: none;
+}
+
+@media (max-width: 1000px) {
+    .animal-hero-inner {
+        padding-inline: 40px;
+    }
+
+    .animal-hero-topline {
+        left: 40px;
+    }
+
+    .animal-hero h1 {
+        font-size: clamp(85px, 14vw, 150px);
+    }
+
+    .profile-intro-grid,
+    .profile-voice-grid {
+        gap: 25px;
+    }
+
+    .profile-intro-content {
+        margin-left: -30px;
+    }
+
+    .profile-model-panel {
+        padding: 35px 25px;
+    }
+
+    .profile-model-layout {
+        grid-template-columns: 35px 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .profile-wrap {
+        width: calc(100% - 40px);
+    }
+
+    .animal-hero {
+        min-height: 780px;
+        height: 92svh;
+    }
+
+    .animal-hero-inner {
+        padding: 130px 22px 35px;
+    }
+
+    .animal-hero-bg {
+        object-position: center;
+    }
+
+    .animal-hero-cutout {
+        width: 90%;
+        height: 65%;
+        right: -12%;
+        opacity: .95;
+    }
+
+    .animal-hero-topline {
+        top: 25%;
+        left: 22px;
+        font-size: 9px;
+    }
+
+    .animal-hero h1 {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        font-size: clamp(65px, 17vw, 115px);
+        line-height: .98;
+        margin-top: auto;
+        margin-bottom: 25px;
+    }
+
+    .animal-hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .animal-hero-identity h2 {
+        font-size: 23px;
+    }
+
+    .animal-hero-identity p {
+        font-size: 17px;
+    }
+
+    .animal-hero-ar {
+        font-size: 14px;
+        padding: 12px 22px;
+    }
+
+    .animal-hero-index {
+        display: none;
+    }
+
+    .profile-section {
+        padding: 75px 0;
+    }
+
+    .profile-intro-grid,
+    .profile-voice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-intro-polaroid {
+        width: 88%;
+        padding: 15px 15px 22px;
+    }
+
+    .profile-intro-polaroid img {
+        height: auto;
+        aspect-ratio: .83;
+    }
+
+    .profile-intro-content {
+        margin: 35px 0 0;
+    }
+
+    .profile-intro-content .profile-display {
+        font-size: 64px;
+    }
+
+    .profile-intro-content .profile-copy {
+        margin: 25px 0;
+    }
+
+    .profile-display {
+        font-size: 60px;
+    }
+
+    .profile-habitat-image {
+        height: 420px;
+    }
+
+    .profile-habitat-description {
+        font-size: 16px;
+        margin: 45px auto;
+    }
+
+    .profile-gallery {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .profile-gallery-card:nth-child(2) {
+        margin-top: 0;
+    }
+
+    .profile-gallery-card img {
+        height: 300px;
+    }
+
+    .profile-gallery-card p {
+        font-size: 15px;
+    }
+
+    .profile-voice-image {
+        height: 470px;
+    }
+
+    .profile-voice-content .profile-display {
+        font-size: 65px;
+    }
+
+    .profile-voice-content blockquote {
+        font-size: 16px;
+        margin-top: 25px;
+    }
+
+    .profile-model-panel {
+        padding: 35px 14px;
+        min-height: 0;
+    }
+
+    .profile-model-heading .profile-display {
+        font-size: 55px;
+    }
+
+    .profile-model-layout {
+        display: block;
+    }
+
+    .profile-model-side {
+        writing-mode: horizontal-tb;
+        transform: none;
+        margin-bottom: 12px;
+    }
+
+    .profile-model-frame {
+        padding: 30px 10px 15px;
+    }
+
+    .profile-model-inner {
+        height: 350px;
+        padding: 5px;
+    }
+
+    .profile-model-label {
+        top: 12px;
+        right: 14px;
+        font-size: 8px;
+    }
+
+    .profile-model-controls {
+        gap: 7px;
+    }
+
+    .profile-model-button {
+        padding-inline: 12px;
+        font-size: 9px;
+    }
+
+    .profile-conservation h2 {
+        font-size: 65px;
+    }
+
+    .profile-conservation p {
+        font-size: 16px;
+    }
+
+    .profile-next {
+        padding: 22px;
+        flex-direction: column;
+    }
+
+    [dir="rtl"] .animal-hero h1 {
+        right: auto;
+    }
+
+    [dir="rtl"] .animal-hero-topline {
+        right: 22px;
+    }
+
+    [dir="rtl"] .animal-hero-cutout {
+        left: -12%;
+    }
+
+    [dir="rtl"] .profile-intro-content {
+        margin-right: 0;
+    }
+
+    [dir="rtl"] .profile-model-layout {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-reveal,
+    .hero-piece {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+#animal-profile .profile-model-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 22px;
+    gap: 12px;
+}
+
+#animal-profile .profile-model-button,
+#animal-profile .profile-model-button:visited {
+    background: #263b24 !important;
+    color: #f6f3e9 !important;
+    border: 1px solid #f6f3e9 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-height: 44px;
+    padding: 12px 24px;
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+
+#animal-profile .profile-model-button:hover {
+    background: #c65d32 !important;
+    color: #f6f3e9 !important;
+}
+
+#animal-profile .profile-model-button.secondary {
+    background: transparent !important;
+    color: #263b24 !important;
+    border-color: #263b24 !important;
+}
+
+#animal-profile .profile-model-button.secondary:hover {
+    background: #263b24 !important;
+    color: #f6f3e9 !important;
+}
+
+
+#animal-profile .animal-hero {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100svh;
+    min-height: 760px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #263b24;
+}
+
+#animal-profile .animal-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+    transform: none;
+    z-index: 0;
+}
+
+#animal-profile .animal-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(38, 59, 36, .37);
+    z-index: 1;
+}
+
+#animal-profile .animal-hero-cutout {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 48%;
+    height: 94%;
+    max-width: none;
+    object-fit: contain;
+    object-position: right bottom;
+    margin: 0;
+    transform: none;
+    z-index: 2;
+}
+
+#animal-profile .animal-hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 155px 6.2% 45px;
+    box-sizing: border-box;
+    z-index: 3;
+}
+
+#animal-profile .animal-hero-topline {
+    position: static;
+    margin: 0 0 18px;
+    color: #f6f3e9;
+    font-size: 12px;
+    letter-spacing: .12em;
+}
+
+#animal-profile .animal-hero h1 {
+    position: static;
+    width: auto;
+    max-width: 65%;
+    margin: 0;
+    padding: 0;
+    color: #f6f3e9;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(85px, min(11vw, 20vh), 185px);
+    line-height: 1.04;
+    letter-spacing: .045em;
+    font-weight: 400;
+}
+
+#animal-profile .animal-hero-bottom {
+    position: static;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 36px;
+    gap: 24px;
+}
+
+#animal-profile .animal-hero-identity h2 {
+    color: #f6f3e9;
+    font-family: "Manrope", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+#animal-profile .animal-hero-identity p {
+    color: #f6f3e9;
+    font-size: 19px;
+    margin: 0;
+}
+
+#animal-profile .animal-hero-index {
+    z-index: 4;
+    right: 2%;
+}
+
+#animal-profile .hero-piece,
+#animal-profile .profile-reveal {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+#animal-profile .profile-routine {
+    padding-top: 0;
+}
+
+#animal-profile .profile-gallery-card:nth-child(2) {
+    margin-top: 0;
+}
+
+#animal-profile .profile-model-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+#animal-profile .profile-model-button,
+#animal-profile .profile-model-button.secondary {
+    background: #f6f3e9 !important;
+    color: #263b24 !important;
+    border: 1px solid #f6f3e9 !important;
+    border-radius: 40px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-height: 44px;
+    padding: 12px 24px;
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+
+#animal-profile .profile-model-button:hover,
+#animal-profile .profile-model-button.secondary:hover {
+    background: #c65d32 !important;
+    color: #f6f3e9 !important;
+    border-color: #c65d32 !important;
+}
+
+#animal-profile .profile-model-button:focus-visible {
+    outline: 2px solid #ddb75c;
+    outline-offset: 4px;
+}
+
+#meet-me {
+    scroll-margin-top: 130px;
+}
+
+html[dir="rtl"] #animal-profile .animal-hero h1 {
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-size: clamp(65px, 10vw, 150px);
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] #animal-profile .animal-hero-cutout {
+    right: auto;
+    left: 0;
+    object-position: left bottom;
+}
+
+html[dir="rtl"] #animal-profile .profile-display,
+html[dir="rtl"] #animal-profile .profile-conservation h2,
+html[dir="rtl"] #animal-profile .profile-gallery-card h3 {
+    font-family: "Noto Sans Arabic", sans-serif;
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+@media (max-width: 1000px) {
+    #animal-profile .animal-hero h1 {
+        font-size: clamp(75px, 12vw, 125px);
+        max-width: 75%;
+    }
+
+    #animal-profile .animal-hero-cutout {
+        width: 55%;
+    }
+}
+
+@media (max-width: 700px) {
+    #animal-profile .animal-hero {
+        height: 100svh;
+        min-height: 740px;
+    }
+
+    #animal-profile .animal-hero-inner {
+        padding: 125px 22px 30px;
+    }
+
+    #animal-profile .animal-hero-cutout {
+        width: 90%;
+        height: 78%;
+        right: -15%;
+    }
+
+    #animal-profile .animal-hero-topline {
+        font-size: 9px;
+        margin-bottom: 12px;
+    }
+
+    #animal-profile .animal-hero h1 {
+        max-width: 100%;
+        font-size: clamp(48px, 13vw, 90px);
+        line-height: 1.06;
+    }
+
+    #animal-profile .animal-hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 24px;
+    }
+
+    #animal-profile .animal-hero-identity h2 {
+        font-size: 22px;
+    }
+
+    #animal-profile .animal-hero-identity p {
+        font-size: 15px;
+    }
+
+    #animal-profile .profile-model-button,
+    #animal-profile .profile-model-button.secondary {
+        font-size: 9px;
+        padding: 10px 14px;
+    }
+
+    html[dir="rtl"] #animal-profile .animal-hero h1 {
+        font-size: clamp(42px, 12vw, 80px);
+    }
+
+    html[dir="rtl"] #animal-profile .animal-hero-cutout {
+        right: auto;
+        left: -15%;
+    }
+}
