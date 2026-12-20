@@ -244,6 +244,7 @@
 
     const expeditions = [
         {
+            id: "savannah",
             en: "SAVANNAH EXPEDITION.",
             ar: "رحلة السافانا.",
             image: "image-45.webp",
@@ -254,6 +255,7 @@
             }
         },
         {
+            id: "amazonia",
             en: "AMAZONIA EXPEDITION.",
             ar: "رحلة الأمازون.",
             image: "image-54.webp",
@@ -264,6 +266,7 @@
             }
         },
         {
+            id: "wild-egypt",
             en: "WILD EGYPT EXPEDITION.",
             ar: "رحلة براري مصر.",
             image: "image 61.jpg",
@@ -271,6 +274,28 @@
             description: {
                 en: "Discover the rocky desert and learn how remarkable species survive within Egypt's arid landscapes.",
                 ar: "اكتشف الصحراء الصخرية وتعرف على كيفية بقاء الأنواع المميزة في البيئات المصرية الجافة."
+            }
+        }, 
+        {
+            id: "wetlands",
+            en: "WETLANDS EXPEDITION.",
+            ar: "رحلة الأراضي الرطبة.",
+            image: "image-58.webp",
+            target: "habitats.html#wetlands",
+            description: {
+                en: "Visit the water's edge and encounter the hippopotamus and flamingo in a shared wetland habitat.",
+                ar: "استكشف ضفاف المياه وشاهد فرس النهر والفلامنغو في موطن الأراضي الرطبة."
+            }
+        },
+        {
+            id: "asian-forest",
+            en: "ASIAN FOREST EXPEDITION.",
+            ar: "رحلة الغابات الآسيوية.",
+            image: "image-66.webp",
+            target: "vr.html?habitat=asian-forest",
+            description: {
+                en: "Explore a forest habitat with Asian elephants and tigers at their natural size.",
+                ar: "استكشف موطناً للغابات يضم الفيلة الآسيوية والنمور بحجمها الطبيعي."
             }
         }
     ];
@@ -523,6 +548,7 @@ updateModelMotion();
         previewFact.textContent = animal.fact[lang];
 
         profileLink.href = `animal.html?id=${animal.slug}`;
+        document.querySelector("#xr-ar-launch").href = `ar.html?id=${animal.slug}&from=experiences`;
 
         
         document.querySelectorAll(".xr-animal-card")
@@ -639,6 +665,7 @@ document.querySelector("#xr-reset")
             expedition.description[lang];
 
         dialogLink.href = expedition.target;
+        document.querySelector("#xr-vr-launch").href = `vr.html?habitat=${expedition.id}`;
     }
 
     document.querySelectorAll("[data-expedition]")

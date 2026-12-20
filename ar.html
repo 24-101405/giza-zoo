@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wild by Nature | XR Expedition</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/xr.css?v=6">
+<script type="importmap">{"imports":{"three":"./js/xr/vendor/three.module.js"}}</script>
+</head>
+<body data-kind="ar">
+<div id="stage" aria-label="Interactive wildlife scene"><video id="camera-feed" autoplay muted playsinline hidden></video></div>
+<header class="topbar">
+<a id="back" href="experiences.html">← <span data-en="Back to experiences" data-ar="العودة للتجارب">Back to experiences</span></a>
+<div class="brand">WILD BY NATURE <span id="kind-label">XR</span></div>
+<button id="language" type="button" aria-label="Change language">العربية</button>
+</header>
+<main class="overlay" id="overlay">
+<section id="intro" class="panel intro">
+<div class="eyebrow" data-en="GIZA ZOO / IMMERSIVE WILDLIFE" data-ar="حديقة الجيزة / الحياة البرية">GIZA ZOO / IMMERSIVE WILDLIFE</div>
+<h1 id="scene-title">Explore the wild.</h1>
+<p id="intro-copy"></p>
+<label id="habitat-label" hidden><span data-en="Expedition" data-ar="الرحلة">Expedition</span> <select id="habitat"></select></label>
+<label><span data-en="Animal" data-ar="الحيوان">Animal</span> <select id="animal"></select></label>
+<div class="actions">
+<button class="primary" id="enter" disabled>Enter XR</button>
+<button id="camera" hidden data-en="Camera preview" data-ar="معاينة الكاميرا">Camera preview</button>
+</div>
+<p class="hint" id="compatibility" role="status">Checking device support…</p>
+<button id="safety" class="textbutton" data-en="Safety and controls" data-ar="السلامة والتحكم">Safety and controls</button>
+</section>
+<section class="panel detail" id="detail">
+<div class="section-head"><span class="eyebrow" data-en="FIELD NOTES" data-ar="ملاحظات ميدانية">FIELD NOTES</span><button id="hide-panel" aria-label="Hide information">−</button></div>
+<h2 id="name"></h2><i id="species"></i><p id="size"></p>
+<div class="tabs"><button data-tab="habitat" class="active" data-en="Habitat" data-ar="الموطن">Habitat</button><button data-tab="feeding" data-en="Diet" data-ar="الغذاء">Diet</button><button data-tab="fact" data-en="Fact" data-ar="معلومة">Fact</button></div>
+<p id="information"></p>
+<button id="animal-sound" type="button" aria-pressed="false">🔊 Listen to animal</button>
+<p id="call-status" class="hint" role="status" hidden></p>
+<button id="watch" class="primary" data-en="▶ Watch documentary" data-ar="▶ شاهد الفيلم الوثائقي">▶ Watch documentary</button>
+<div class="actions"><button id="previous" data-en="← Previous" data-ar="← السابق">← Previous</button><button id="next" data-en="Next →" data-ar="التالي →">Next →</button></div>
+</section>
+<button id="show-panel" hidden data-en="☰ Field notes" data-ar="☰ ملاحظات ميدانية">☰ Field notes</button>
+<div id="loading" role="status" class="loading"><span id="load-message">Loading wildlife…</span><progress id="progress" max="100" value="0"></progress><button id="retry" hidden data-en="Retry" data-ar="إعادة المحاولة">Retry</button></div>
+<div class="toolbar"><button id="reset" data-en="Reset view" data-ar="إعادة العرض">Reset view</button><button id="sound" data-en="Sound on" data-ar="الصوت يعمل">Sound on</button><button id="placement" hidden data-en="Place animal" data-ar="ضع الحيوان">Place animal</button><button id="exit-camera" hidden data-en="Exit camera" data-ar="الخروج من الكاميرا">Exit camera</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</main>
+<dialog id="safety-dialog">
+<div class="eyebrow" data-en="BEFORE YOU ENTER" data-ar="قبل الدخول">BEFORE YOU ENTER</div>
+<h2 data-en="Make room for the wild." data-ar="أفسح المجال للطبيعة.">Make room for the wild.</h2>
+<p id="safety-copy"></p>
+<ul><li data-en="Clear the area of obstacles and keep your headset boundary enabled." data-ar="أزل العوائق وحافظ على حدود النظارة مفعّلة.">Clear the area of obstacles and keep your headset boundary enabled.</li><li data-en="Stay seated or standing in place. Stop if you feel uncomfortable." data-ar="ابق جالساً أو واقفاً في مكانك وتوقف إذا شعرت بعدم الراحة.">Stay seated or standing in place. Stop if you feel uncomfortable.</li><li data-en="Point at an animal to open its notes in VR; point at buttons and press the trigger. Use the menu to hide or move panels, or exit XR." data-ar="وجّه المؤشر نحو الحيوان لعرض معلوماته في الواقع الافتراضي، واضغط الزناد على الأزرار. استخدم القائمة لتحريك اللوحات أو الخروج.">Point at an animal to open its notes in VR; point at buttons and press the trigger. Use the menu to hide or move panels, or exit XR.</li></ul>
+<div class="actions"><button id="cancel-safety" data-en="Cancel" data-ar="إلغاء">Cancel</button><button class="primary" id="confirm-enter" data-en="I’m ready — enter" data-ar="أنا مستعد — دخول">I’m ready — enter</button></div>
+</dialog>
+<dialog id="video-dialog">
+ <div class="section-head"><h2 id="video-title">Wildlife documentary</h2><button id="close-video" aria-label="Close documentary">×</button></div>
+ <p id="documentary-name"></p>
+ <iframe id="documentary-player" title="Wildlife documentary" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+ <p id="documentary-note" class="hint"></p>
+ <div class="actions"><a id="open-youtube" class="doc-link" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ar="شاهد على يوتيوب">Watch on YouTube</a><button id="resume-xr" class="primary" hidden data-en="Return to XR" data-ar="العودة إلى الواقع الغامر">Return to XR</button></div>
+</dialog>
+<audio id="animal-call" preload="none"></audio>
+<script type="module" src="js/xr/main.js?v=6"></script>
+<script>setTimeout(()=>{if(!window.xrBooted){document.getElementById('load-message').textContent='The 3D engine could not start. Reload this page from a web server (not file://).';document.getElementById('retry').hidden=false;document.getElementById('retry').onclick=()=>location.reload();}},12000);</script>
+</body></html>

@@ -373,7 +373,7 @@
 
     let modelLoaded = false;
     let modelFailed = false;
-    let arUnavailable = false;
+    
     let rotating = true;
 
     const t = (en, ar) => language === "ar" ? ar : en;
@@ -454,7 +454,7 @@
                             <p>${escape(animal.scientific)}</p>
                         </div>
 
-                        <a href="#meet-me"
+                        <a href="ar.html?id=${animal.id}&from=animal"
                            class="animal-hero-ar">
 
                             <span id="hero-ar-label"></span>
@@ -787,15 +787,7 @@
             t("VIEW IN AR", "عرض بالواقع المعزز")
         );
 
-        if (arUnavailable) {
-            setText(
-                "model-status",
-                t(
-                    "CAMERA-BASED AR COMING IN PHASE 3",
-                    "الواقع المعزز قريباً"
-                )
-            );
-        } else if (modelFailed) {
+        if (modelFailed) {
             setText(
                 "model-status",
                 t(
@@ -1069,8 +1061,7 @@
         });
 
         ar.addEventListener("click", () => {
-            arUnavailable = true;
-            updateModelLabels();
+            window.location.href = `ar.html?id=${animal.id}&from=animal`;
         });
 
         customElements.whenDefined("model-viewer").then(() => {
