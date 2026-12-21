@@ -855,9 +855,10 @@ html[dir="rtl"] #site-header .nav-booking-cta {
     }
 }
 
-/* Compact mobile navigation. Keep the desktop layout unchanged. */
-#site-header .nav-booking-short, #site-header .nav-lang-short { display:none; }
-@media (max-width: 991px) {
+#site-header .nav-booking-cta .nav-booking-short,
+#site-header .nav-lang-short {
+    display: none;
+}@media (max-width: 991px) {
     #site-header .nav-shell { gap:12px; min-width:0; }
     #site-header .desktop-nav { display:none; }
     #site-header .nav-actions { gap:10px; flex:0 0 auto; margin-inline-start:0; }
