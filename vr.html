@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wild by Nature | XR Expedition</title>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/xr.css?v=6">
+<link rel="stylesheet" href="css/xr.css?v=8">
 <script type="importmap">{"imports":{"three":"./js/xr/vendor/three.module.js"}}</script>
 </head>
 <body data-kind="vr">
@@ -43,7 +43,10 @@
 </section>
 <button id="show-panel" hidden data-en="☰ Field notes" data-ar="☰ ملاحظات ميدانية">☰ Field notes</button>
 <div id="loading" role="status" class="loading"><span id="load-message">Loading wildlife…</span><progress id="progress" max="100" value="0"></progress><button id="retry" hidden data-en="Retry" data-ar="إعادة المحاولة">Retry</button></div>
-<div class="toolbar"><button id="reset" data-en="Reset view" data-ar="إعادة العرض">Reset view</button><button id="sound" data-en="Sound on" data-ar="الصوت يعمل">Sound on</button><button id="placement" hidden data-en="Place animal" data-ar="ضع الحيوان">Place animal</button><button id="exit-camera" hidden data-en="Exit camera" data-ar="الخروج من الكاميرا">Exit camera</button></div>
+<div class="toolbar"><button id="walk" type="button" aria-pressed="false">Desktop VR / Walk</button><button id="clean-view" type="button" aria-pressed="false">Clean view</button><button id="reset" data-en="Reset view" data-ar="إعادة العرض">Reset view</button><button id="sound" data-en="Sound on" data-ar="الصوت يعمل">Sound on</button><button id="placement" hidden data-en="Place animal" data-ar="ضع الحيوان">Place animal</button><button id="exit-camera" hidden data-en="Exit camera" data-ar="الخروج من الكاميرا">Exit camera</button></div>
+<div id="walk-hint" class="walk-hint" hidden>WASD / arrows to walk · Drag to look · Click an animal · Esc to leave walk mode</div>
+<div id="crosshair" aria-hidden="true"></div>
+<div class="expedition-controls"><button id="expedition-exit">Exit walk</button><button id="expedition-habitat">Next habitat</button><button id="expedition-map">Map</button><button id="expedition-fullscreen">Fullscreen</button></div>
 <div class="toast" id="toast" role="status" hidden></div>
 </main>
 <dialog id="safety-dialog">
@@ -61,6 +64,6 @@
  <div class="actions"><a id="open-youtube" class="doc-link" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ar="شاهد على يوتيوب">Watch on YouTube</a><button id="resume-xr" class="primary" hidden data-en="Return to XR" data-ar="العودة إلى الواقع الغامر">Return to XR</button></div>
 </dialog>
 <audio id="animal-call" preload="none"></audio>
-<script type="module" src="js/xr/main.js?v=6"></script>
+<script type="module" src="js/xr/main.js?v=9"></script>
 <script>setTimeout(()=>{if(!window.xrBooted){document.getElementById('load-message').textContent='The 3D engine could not start. Reload this page from a web server (not file://).';document.getElementById('retry').hidden=false;document.getElementById('retry').onclick=()=>location.reload();}},12000);</script>
 </body></html>

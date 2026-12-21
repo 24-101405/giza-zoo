@@ -4,8 +4,13 @@ import {OrbitControls} from './vendor/OrbitControls.js';
 import {animals,habitats,exhibits,documentaries,modelCalibration} from './data.js?v=6';
 import {buildExhibit,loadGLB,pickExhibit,calibrateModel,posedBounds} from './world.js?v=6';
 import {makeHabitat,disposeTree} from './environment.js';
+import {stickAxes,walkDelta,constrainWalk} from './locomotion.js?v=7';
 
 const $=id=>document.getElementById(id), kind=document.body.dataset.kind, ar=kind==='ar', query=new URLSearchParams(location.search);
+const quickLook=$('quick-look');
+const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let nativeAR=false,nativeAssetId='',nativeAssetPending=false,nativeAssetURL='',nativeAbort=null;
+if(ar&&quickLook){try{nativeAR=quickLook.relList.supports('ar')||appleMobile;}catch{nativeAR=appleMobile;}}
 const get=(key,fallback)=>{try{return localStorage.getItem(key)||fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
 let lang=get('giza-language','en')==='ar'?'ar':'en', mode=get('giza-exploration-mode','explorer');
@@ -17,6 +22,7 @@ const list=()=>ar?animals:habitats[habitat].animals.map(id=>animals.find(a=>a.id
 let tab='habitat', ready=false, loadVersion=0, sound=true, support=false, lastError='', cameraMode=false, placed=false, pending='xr';
 let scene,camera,renderer,controls,environment,animalRoot,animalModel,shadow,selectionRing,reticle,menu,panel,xrSession,hitSource,animationMixer,menuVisible=true,panelTab='habitat',videoOpen=false;
 let arSize=null;
+let walkMode=false,cleanView=false,walkYaw=0,walkPitch=0,walkKeys=new Set(),baseVRSpace=null,walkOffset=new T.Vector3(),lastMenuViewer=new T.Vector3(999,999,999);
 let exitToWebsite=false,pressedKey='',pressedUntil=0,selectionUntil=0,animalHover=false,animalBounds=new T.Box3(),panelPosition=0,menuDirty=true,hoverKey='',lastFrame=0,clockSeconds=0,loadTimer,stream;
 T.ColorManagement.legacyMode=false;
 const loader=new GLTFLoader(), ray=new T.Raycaster(), tmpMat=new T.Matrix4(), tmpVec=new T.Vector3(), forward=new T.Vector3(), facing=new T.Quaternion(), controllers=[];
@@ -60,6 +66,33 @@ function selectOptions(){
  $('habitat').replaceChildren(...Object.entries(habitats).map(([id,h])=>new Option(h[lang],id,id===habitat,id===habitat)));
  $('animal').replaceChildren(...list().map(a=>new Option(a[lang],a.id,a.id===animal.id,a.id===animal.id)));
 }
+function updateNativeCaption(){
+ if(!quickLook)return;
+ quickLook.dataset.caption=nativeAssetPending?tr('Preparing AR…','جاري تجهيز الواقع المعزز'):tr('View in AR','عرض بالواقع المعزز');
+ quickLook.setAttribute('aria-disabled',String(nativeAssetPending));
+}
+async function prepareQuickLook(id){
+ if(!nativeAR||nativeAssetId===id)return;
+ nativeAssetId=id;nativeAbort?.abort();if(nativeAssetURL){URL.revokeObjectURL(nativeAssetURL);nativeAssetURL='';}
+ const abort=new AbortController();nativeAbort=abort;const path='assets/ar/'+id+'.usdz',fragment='#allowsContentScaling=0';
+ quickLook.href=path+fragment;quickLook.removeAttribute('download');nativeAssetPending=true;updateNativeCaption();
+ const timer=setTimeout(()=>abort.abort(),18000);
+ try{
+  const mime='model/vnd.usdz+zip';let detected='';
+  try{const head=await fetch(path,{method:'HEAD',signal:abort.signal});if(head.ok)detected=(head.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();}catch(e){if(abort.signal.aborted)throw e;}
+  // Some static hosting services return application/octet-stream. A typed local
+  // blob keeps the native Quick Look handoff usable even with that MIME header.
+  if(detected!==mime){
+   const response=await fetch(path,{signal:abort.signal});if(!response.ok)throw Error('USDZ file unavailable');
+   const bytes=await response.arrayBuffer();const sig=new Uint8Array(bytes,0,Math.min(4,bytes.byteLength));
+   if(sig[0]!==80||sig[1]!==75||sig[2]!==3||sig[3]!==4)throw Error('Invalid USDZ package');
+   if(nativeAbort!==abort)return;
+   nativeAssetURL=URL.createObjectURL(new Blob([bytes],{type:mime}));
+   quickLook.href=nativeAssetURL+fragment;quickLook.download=id+'.usdz';
+  }
+ }catch(e){if(nativeAbort===abort&&!abort.signal.aborted)console.warn('Quick Look preparation:',e.message);}
+ finally{clearTimeout(timer);if(nativeAbort===abort){nativeAssetPending=false;updateNativeCaption();}}
+}
 function sync(){
  document.documentElement.lang=lang;document.body.dir=lang==='ar'?'rtl':'ltr';$('language').textContent=tr('العربية','English');
  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
@@ -69,15 +102,72 @@ function sync(){
  $('information').textContent=field(tab);$('video-title').textContent=animal[lang]+' / '+tr('Wildlife documentary','فيلم وثائقي عن الحياة البرية');
  $('enter').textContent=ar?tr('Enter AR','ادخل الواقع المعزز'):tr('Enter VR','ادخل الواقع الافتراضي');
  $('compatibility').textContent=support?tr('Immersive mode available on this device.','الوضع الغامر متاح على هذا الجهاز.'):tr('This browser/device may not support immersive '+kind.toUpperCase()+'. The 3D preview still works.','قد لا يدعم هذا الجهاز الوضع الغامر. المعاينة ثلاثية الأبعاد متاحة.');
+ if(ar&&quickLook){
+   quickLook.hidden=!nativeAR;if(nativeAR)prepareQuickLook(animal.id);updateNativeCaption();
+   quickLook.setAttribute('aria-label',tr('View '+animal.en+' in real-world AR','عرض '+animal.ar+' في الواقع المعزز'));
+   quickLook.querySelector('img').src='assets/images/'+animal.portrait;
+   $('enter').hidden=nativeAR&&!support;
+   if(nativeAR)$('compatibility').textContent=tr('iPhone / iPad: tap View in AR for Apple Quick Look. Find a clear, flat floor. The field notes remain on this page.','اضغط عرض بالواقع المعزز لفتح Apple Quick Look. ابحث عن أرضية مستوية. تبقى المعلومات هنا.');
+ }
+ if(!ar){$('walk').textContent=walkMode?tr('Exit walk','إنهاء التجول'):tr('Desktop VR / Walk','تجول بالواقع الافتراضي');$('clean-view').textContent=cleanView?tr('Show controls','إظهار الأدوات'):tr('Clean view','عرض نظيف');$('walk-hint').textContent=tr('WASD / arrows · Click scene to look · E / click to interact · Esc releases mouse','WASD أو الأسهم · انقر للنظر · E للتفاعل · Esc لتحرير المؤشر');}
  $('sound').textContent=sound?tr('Sound on','الصوت يعمل'):tr('Sound off','الصوت متوقف');
- $('safety-copy').textContent=ar?tr('Use a clear, well-lit floor area. Large animals may extend far beyond your room; view them from a safe distance.','استخدم أرضية واضحة ومضاءة. قد تتجاوز الحيوانات الكبيرة مساحة غرفتك؛ شاهدها من مسافة آمنة.'):tr('Stay seated or stand in a clear area with enough space to extend your arms safely. No walking is required. Turn your head and use the controller to explore.','اجلس أو قف في مساحة آمنة تكفي لمد الذراعين. لا يلزم المشي. حرك رأسك واستخدم وحدة التحكم.');
+ $('safety-copy').textContent=ar?tr('Use a clear, well-lit floor area. Large animals may extend far beyond your room; view them from a safe distance.','استخدم أرضية واضحة ومضاءة. قد تتجاوز الحيوانات الكبيرة مساحة غرفتك؛ شاهدها من مسافة آمنة.'):tr('Stay seated or stand in a clear area with enough space to extend your arms safely. No physical walking is required. Move virtually with the left thumbstick; stop if you feel uncomfortable. Turn your head and point the controller to explore.','اجلس أو قف في مساحة آمنة تكفي لمد الذراعين. لا يلزم المشي. حرك رأسك واستخدم وحدة التحكم.');
  $('back').href=query.get('from')==='animal'?'animal.html?id='+animal.id:'experiences.html#'+kind;
  selectOptions();menuDirty=true;updateCallUI();
 }
 function loading(message,progress=0,error=false){$('loading').hidden=false;$('load-message').textContent=message;$('progress').value=progress;$('retry').hidden=!error;}
 function finish(){ready=true;$('loading').hidden=true;$('enter').disabled=false;menuDirty=true;}
 function fail(message){ready=false;lastError=message;clearTimeout(loadTimer);loading(message,0,true);$('enter').disabled=true;menuDirty=true;}
-function resetCamera(){if(!ar){camera.position.set(0,2.55,5.2);controls.target.set(0,1.35,-5.6);controls.update();return;}const h=arSize?.y||animal.height,mobile=innerWidth<720,d=Math.max(1.65,h*1.8,(arSize?Math.max(arSize.x,arSize.z):0)*1.45)*(mobile?1.36:1);camera.position.set(d*.45,Math.max(.62,h*.83),d);controls.target.set(0,Math.max(.24,h*(mobile?.60:.48)),0);controls.update();}
+function resetWalkCamera(){
+ camera.position.set(0,1.65,2.5);walkYaw=walkPitch=0;camera.rotation.order='YXZ';camera.rotation.set(0,0,0);camera.updateMatrixWorld(true);
+}
+function setWalkMode(on){
+ if(ar||xrSession)return;walkMode=on;walkKeys.clear();controls.enabled=!on;
+ $('walk').setAttribute('aria-pressed',String(on));$('walk-hint').hidden=!on;
+ document.body.classList.toggle('desktop-expedition',on); if(on){resetWalkCamera();closeAnimalPanel(false);$('detail').hidden=true;hoveredId=dwellId=lastDwellId=closedDwellId='';mapVisible=true;document.body.classList.remove('expedition-map-hidden');setCleanView(false);}else{if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();closeAnimalPanel(false);resetCamera();}sync();
+}
+function setCleanView(on){cleanView=on;document.body.classList.toggle('clean-view',on);$('clean-view')?.setAttribute('aria-pressed',String(on));sync();}
+function inputAxes(){
+ const k=walkKeys;
+ return [(Number(k.has('KeyD')||k.has('ArrowRight'))-Number(k.has('KeyA')||k.has('ArrowLeft'))),(Number(k.has('KeyS')||k.has('ArrowDown'))-Number(k.has('KeyW')||k.has('ArrowUp')))];
+}
+const moveCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+window.addEventListener('keydown',e=>{
+ if(ar||e.ctrlKey||e.metaKey||e.altKey||e.target?.closest?.('input,select,textarea,dialog'))return;
+ if(e.code==='Escape'&&walkMode&&!xrSession){walkKeys.clear();return;}
+ if(e.code==='KeyE'&&walkMode&&!xrSession&&!e.repeat&&!videoOpen){desktopInteract();e.preventDefault();return;}
+ if(e.code==='KeyF'&&!e.repeat&&!xrSession){setCleanView(!cleanView);return;}
+ if((walkMode||xrSession)&&moveCodes.has(e.code)){walkKeys.add(e.code);e.preventDefault();}
+});
+window.addEventListener('keyup',e=>walkKeys.delete(e.code));window.addEventListener('blur',()=>walkKeys.clear());
+function movement(position,orientation,x,y,dt){
+ const look=new T.Vector3(0,0,-1).applyQuaternion(orientation);
+ const yaw=Math.atan2(-look.x,-look.z);
+ return constrainWalk(position,walkDelta(x,y,yaw,dt),[...worldEntries.values()].map(e=>e.bounds));
+}
+function desktopWalk(dt){
+ if(!walkMode||!ready||videoOpen||$('safety-dialog').open)return;
+ const [x,y]=inputAxes();if(!x&&!y)return;
+ const [dx,dz]=movement(camera.position,camera.quaternion,x,y,dt);camera.position.x+=dx;camera.position.z+=dz;camera.updateMatrixWorld(true);
+}
+function resetVRWalk(){
+ walkOffset.set(0,0,0);walkKeys.clear();if(baseVRSpace)renderer.xr.setReferenceSpace(baseVRSpace);needsPosition=true;lastMenuViewer.set(999,999,999);
+}
+function xrWalk(dt){
+ if(!baseVRSpace||!ready||videoOpen||ar)return;
+ let [x,y]=inputAxes();
+ if(!x&&!y){
+   const sources=Array.from(xrSession.inputSources||[]).filter(s=>s.gamepad);
+   sources.sort((a,b)=>Number(b.handedness==='left')-Number(a.handedness==='left'));
+   for(const src of sources){[x,y]=stickAxes(src.gamepad);if(x||y)break;}
+ }
+ if(!x&&!y)return;
+ const [dx,dz]=movement(viewerPosition,viewerOrientation,x,y,dt);if(!dx&&!dz)return;
+ walkOffset.x+=dx;walkOffset.z+=dz;
+ // Offsetting the origin by the inverse translation moves the tracked viewer and controllers together.
+ renderer.xr.setReferenceSpace(baseVRSpace.getOffsetReferenceSpace(new XRRigidTransform({x:-walkOffset.x,y:0,z:-walkOffset.z})));
+}
+function resetCamera(){if(!ar){if(walkMode){resetWalkCamera();return;}camera.position.set(0,2.55,5.2);controls.target.set(0,1.35,-5.6);controls.update();return;}const h=arSize?.y||animal.height,mobile=innerWidth<720,d=Math.max(1.65,h*1.8,(arSize?Math.max(arSize.x,arSize.z):0)*1.45)*(mobile?1.36:1);camera.position.set(d*.45,Math.max(.62,h*.83),d);controls.target.set(0,Math.max(.24,h*(mobile?.60:.48)),0);controls.update();}
 async function loadWorld(){
  const request=++loadVersion,roster=list(),worldId=habitat;
  ready=false;lastError='';placed=false;stopCall();closeStory();$('enter').disabled=true;
@@ -103,7 +193,7 @@ async function loadWorld(){
  loading(tr('Preparing habitat…','جاري تجهيز الموطن…'),96);menuDirty=true;
  if(environment?.userData.ready)await Promise.race([environment.userData.ready,new Promise(resolve=>setTimeout(resolve,4500))]);
  if(request!==loadVersion)return;
- if(environment)environment.userData.loaded=true;placed=true;finish();sync();if(!xrSession)selectWorldAnimal(animal.id);
+ if(environment)environment.userData.loaded=true;placed=true;finish();sync();if(!xrSession&&!walkMode)selectWorldAnimal(animal.id);
 }
 function loadAnimal(){
  if(!ar){loadWorld();return;}
@@ -136,12 +226,12 @@ function selectWorldAnimal(id,open=true){
  const found=list().find(a=>a.id===id);if(!found||!worldEntries.has(id))return;
  if(found!==animal){stopCall();closeStory();animal=found;tab='habitat';panelTab='habitat';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab==='habitat'));}
  if(panelTab==='help'){panelTab='habitat';tab='habitat';}
- if(open){closedDwellId='';discovered.add(id);menuVisible=true;if(panel)panel.visible=!!xrSession;else menuDirty=true;$('detail').hidden=false;$('show-panel').hidden=true;if(xrSession)positionMenu();}
+ if(open){closedDwellId='';discovered.add(id);menuVisible=true;if(panel)panel.visible=!!xrSession||walkMode;else menuDirty=true;$('detail').hidden=false;$('show-panel').hidden=true;if(xrSession)positionMenu();else if(walkMode)positionAnimalPanel();}
  sync();selectionUntil=clockSeconds+1.8;menuDirty=true;
 }
 function chooseAnimal(id){const found=list().find(a=>a.id===id);if(!found)return;if(!ar){selectWorldAnimal(id);return;}if(found===animal)return;animal=found;tab='habitat';panelTab='habitat';sync();loadAnimal();}
 function step(delta){const arr=list(),i=arr.indexOf(animal);chooseAnimal(arr[(i+delta+arr.length)%arr.length].id);}
-function chooseHabitat(id){if(ar||!habitats[id]||id===habitat)return;habitat=id;animal=list()[0];if(environment)disposeTree(environment);environment=makeHabitat(habitat,scene);sync();if(xrSession){menuVisible=true;panel.visible=true;panelTab='habitat';}loadAnimal();}
+function chooseHabitat(id){if(ar||!habitats[id]||id===habitat)return;if(xrSession)resetVRWalk();habitat=id;animal=list()[0];if(environment)disposeTree(environment);environment=makeHabitat(habitat,scene);sync();if(xrSession){menuVisible=true;panel.visible=true;panelTab='habitat';}loadAnimal();}
 function refreshBounds(){if(animalModel){animalRoot.updateWorldMatrix(true,true);animalBounds=posedBounds(animalModel);}}
 function setVRAnimal(){if(worldGroup)worldGroup.visible=true;placed=true;}
 function showDocumentary(fromXR=false){
@@ -154,7 +244,7 @@ function showDocumentary(fromXR=false){
  $('resume-xr').hidden=!fromXR;$('video-dialog').showModal();menuDirty=true;
 }
 function openStory(){
- if(videoOpen||pendingDocumentary)return;stopCall();
+ if(videoOpen||pendingDocumentary)return;stopCall();if(document.pointerLockElement)document.exitPointerLock();
  if(xrSession){
    pendingDocumentary=true;
    // Cross-origin YouTube iframes cannot be drawn as WebGL textures. End the
@@ -178,16 +268,23 @@ function init(){
  selectionRing=new T.Mesh(new T.RingGeometry(.94,1,48),new T.MeshBasicMaterial({color:0xddb75c,side:T.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));selectionRing.rotation.x=-Math.PI/2;selectionRing.position.y=.014;selectionRing.visible=false;animalRoot.add(selectionRing);
  reticle=new T.Mesh(new T.RingGeometry(.17,.22,36).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xddb75c,side:T.DoubleSide}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
  buildXRUI();resetCamera();window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
- let down=null;
- renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+ let down=null,lastPointer=null;
+ renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];lastPointer=down;if(walkMode&&!xrSession)renderer.domElement.setPointerCapture(e.pointerId);});
  renderer.domElement.addEventListener('pointermove',e=>{
    if(ar||xrSession||!ready)return;
+   if(walkMode&&document.pointerLockElement===renderer.domElement){walkYaw-=e.movementX*.0024;walkPitch=T.MathUtils.clamp(walkPitch-e.movementY*.0024,-1.3,1.3);camera.rotation.set(walkPitch,walkYaw,0,'YXZ');camera.updateMatrixWorld(true);return;}
+   if(walkMode&&down&&lastPointer&&e.buttons){
+     walkYaw-=(e.clientX-lastPointer[0])*.0035;walkPitch=T.MathUtils.clamp(walkPitch-(e.clientY-lastPointer[1])*.0035,-1.3,1.3);
+     lastPointer=[e.clientX,e.clientY];camera.rotation.set(walkPitch,walkYaw,0,'YXZ');camera.updateMatrixWorld(true);
+   }
    const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
    hoveredId=pickExhibit(ray,worldEntries)?.entry.animal.id||'';renderer.domElement.style.cursor=hoveredId?'pointer':'grab';
  });
+ renderer.domElement.addEventListener('pointercancel',()=>{down=lastPointer=null;});
  renderer.domElement.addEventListener('pointerleave',()=>{if(!xrSession)hoveredId='';});
  renderer.domElement.addEventListener('pointerup',e=>{
-   if(!down||xrSession||!ready)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6)return;
+   if(!down||xrSession||!ready)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=lastPointer=null;if(moved>6)return;
+   if(walkMode&&!ar){if(document.pointerLockElement===renderer.domElement){desktopInteract();return;}if(renderer.domElement.requestPointerLock){try{const result=renderer.domElement.requestPointerLock();result?.catch?.(()=>{});}catch{}}return;}
    const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
    if(!ar){const hit=pickExhibit(ray,worldEntries,true)||pickExhibit(ray,worldEntries);if(hit){selectWorldAnimal(hit.entry.animal.id);feedback();}return;}
    if(animalModel&&ray.intersectObject(animalModel,true).length){selectionUntil=clockSeconds+2;tab='fact';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab==='fact'));$('detail').hidden=false;$('show-panel').hidden=true;sync();feedback();}
@@ -197,7 +294,7 @@ function init(){
 function canvasPanel(w,h,mw,mh){
  const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
  const texture=new T.CanvasTexture(c);texture.encoding=T.sRGBEncoding;texture.minFilter=T.LinearFilter;texture.generateMipmaps=false;
- const mesh=new T.Mesh(new T.PlaneGeometry(mw,mh),new T.MeshBasicMaterial({map:texture,transparent:false,side:T.DoubleSide,depthTest:false,toneMapped:false}));mesh.renderOrder=20;mesh.userData={c,ctx,texture,buttons:[]};return mesh;
+ const mesh=new T.Mesh(new T.PlaneGeometry(mw,mh),new T.MeshBasicMaterial({map:texture,transparent:true,opacity:1,side:T.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false}));mesh.renderOrder=10002;mesh.userData={c,ctx,texture,buttons:[]};return mesh;
 }
 function panelBase(mesh){
  const {ctx,c}=mesh.userData;ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#f6f3e9';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#263b24';ctx.lineWidth=5;ctx.strokeRect(2,2,c.width-4,c.height-4);mesh.userData.buttons=[];
@@ -219,7 +316,7 @@ function button(mesh,key,label,x,y,w,h,action,active=false){
 function drawUI(){
  let ctx=panelBase(menu);
  button(menu,'toggle',(ar?menuVisible:mapVisible)?tr('☰ Hide','☰ إخفاء'):tr('☰ Menu','☰ قائمة'),12,12,180,78,()=>{if(ar){menuVisible=!menuVisible;panel.visible=menuVisible&&!videoOpen;}else{mapVisible=!mapVisible;mapPanel.visible=mapVisible;}menuDirty=true;});
- button(menu,'move',tr('Move','تحريك'),207,12,155,78,()=>{panelPosition=(panelPosition+1)%3;positionMenu();menuDirty=true;});
+ button(menu,'move',tr('Recenter','توسيط'),207,12,155,78,()=>{panelPosition=(panelPosition+1)%3;positionMenu();menuDirty=true;});
  button(menu,'mute',sound?tr('Sound ON','الصوت يعمل'):tr('Sound OFF','الصوت متوقف'),377,12,194,78,toggleSound);
  button(menu,'exit',tr('Exit XR','خروج'),586,12,190,78,()=>{exitToWebsite=true;xrSession?.end().catch(()=>{exitToWebsite=false;});});menu.userData.texture.needsUpdate=true;
  ctx=panelBase(panel);
@@ -230,7 +327,7 @@ function drawUI(){
  textAt(ctx,sizeLabel(),34,172,27);
  const tabs=[['habitat',tr('Habitat','الموطن')],['feeding',tr('Diet','الغذاء')],['fact',tr('Fact','معلومة')],['help',tr('Help','مساعدة')]];
  tabs.forEach(([id,label],i)=>button(panel,'tab-'+id,label,34+i*238,221,222,60,()=>{panelTab=id;menuDirty=true;},panelTab===id));
- const help=ar?tr('Aim at a flat floor. When the gold ring appears, press the trigger or tap to place. Walk only within your safe space. Point at buttons to interact. Use Move to snap panels to a new position; grip recenters them.','وجّه نحو أرضية مستوية. عند ظهور الحلقة الذهبية اضغط أو المس لوضع الحيوان. استخدم الأزرار لتحريك اللوحات أو الخروج.'):tr('Point steadily at any animal to open its field notes, or press the trigger. All animals stay in place at life size. Use Move or the grip to reposition the menu.','وجّه المؤشر نحو أي حيوان لعرض معلوماته أو اضغط الزناد. تبقى الحيوانات ثابتة بالحجم الطبيعي. استخدم التحريك أو المقبض لتحريك القائمة.');
+ const help=ar?tr('Aim at a flat floor. When the gold ring appears, press the trigger or tap to place. Walk only within your safe space. Point at buttons to interact. Use Move to snap panels to a new position; grip recenters them.','وجّه نحو أرضية مستوية. عند ظهور الحلقة الذهبية اضغط أو المس لوضع الحيوان. استخدم الأزرار لتحريك اللوحات أو الخروج.'):tr('Left thumbstick: walk. Point at an animal to open its notes, or press the trigger. All animals stay fixed at life size. Use Move or grip to recenter the menu.','وجّه المؤشر نحو أي حيوان لعرض معلوماته أو اضغط الزناد. تبقى الحيوانات ثابتة بالحجم الطبيعي. استخدم التحريك أو المقبض لتحريك القائمة.');
  const info=!ready?lastError||tr('Loading animal… ','جاري تحميل الحيوان… ')+$('progress').value+'%':panelTab==='help'?help:field(panelTab);
  wrapText(ctx,info,34,308,940,32,40,6);
  if(!ready&&!lastError){ctx.fillStyle='#d9d9c7';ctx.fillRect(34,493,940,18);ctx.fillStyle='#778642';ctx.fillRect(34,493,940*$('progress').value/100,18);}
@@ -248,7 +345,7 @@ function drawUI(){
 function buildXRUI(){
  menu=canvasPanel(788,102,1.52,.197);panel=canvasPanel(1024,780,1.62,1.234);
  for(const o of [menu,panel]){o.visible=false;scene.add(o);}
- if(!ar){mapPanel=canvasPanel(640,430,1.05,.706);mapPanel.visible=false;scene.add(mapPanel);leader=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0xffe3a0,depthTest:false}));leader.renderOrder=19;leader.visible=false;scene.add(leader);anchorDot=new T.Mesh(new T.SphereGeometry(.045,12,8),new T.MeshBasicMaterial({color:0xc65d32,depthTest:false}));anchorDot.visible=false;anchorDot.renderOrder=19;scene.add(anchorDot);}
+ if(!ar){mapPanel=canvasPanel(640,430,1.05,.706);mapPanel.visible=false;scene.add(mapPanel);leader=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0xffe3a0,transparent:true,opacity:1,depthTest:false,depthWrite:false}));leader.renderOrder=10001;leader.visible=false;scene.add(leader);anchorDot=new T.Mesh(new T.SphereGeometry(.045,12,8),new T.MeshBasicMaterial({color:0xc65d32,transparent:true,opacity:1,depthTest:false,depthWrite:false}));anchorDot.visible=false;anchorDot.renderOrder=10001;scene.add(anchorDot);}
  for(let i=0;i<2;i++){
   const c=renderer.xr.getController(i);const laser=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(0,0,-1)]),new T.LineBasicMaterial({color:0xffe3a0,transparent:true,opacity:.8}));laser.scale.z=3;laser.visible=false;c.add(laser);c.userData.laser=laser;c.userData.connected=false;
   c.addEventListener('connected',e=>{c.userData.input=e.data;c.userData.connected=true;laser.visible=e.data.targetRayMode!=='screen';});
@@ -287,6 +384,7 @@ function updatePreviewUI(){
  if(!map||!ready){if(map)map.hidden=true;previewConnector(false);return;}
  map.hidden=false;viewerPosition.copy(camera.position);viewerOrientation.copy(camera.quaternion);
  if(clockSeconds-mapTick>.15){mapTick=clockSeconds;drawMap();map.querySelector('canvas').getContext('2d').drawImage(mapPanel.userData.c,0,0);}
+ if(walkMode){previewConnector(false);return;}
  const e=worldEntries.get(animal.id);if(!e||detail.hidden){previewConnector(false);return;}
  const point=e.bounds.getCenter(new T.Vector3()).project(camera),w=innerWidth,h=innerHeight,overlay=$('overlay').getBoundingClientRect();
  if(point.z>1||Math.abs(point.x)>1||Math.abs(point.y)>1){previewConnector(false);return;}
@@ -306,17 +404,18 @@ function positionAnimalPanel(){
  if(ar||!panel?.visible||!ready){setImmersiveConnector(false);return;}const e=worldEntries.get(animal.id);if(!e){closeAnimalPanel(false);return;}
  const center=e.bounds.getCenter(new T.Vector3()),size=e.bounds.getSize(new T.Vector3());
  const toward=viewerPosition.clone().sub(center);toward.y=0;if(toward.lengthSq()<.01)toward.set(0,0,1);toward.normalize();const right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),toward).normalize();
- const width=Math.abs(right.x)*size.x+Math.abs(right.z)*size.z;const distance=center.distanceTo(viewerPosition),scale=T.MathUtils.clamp(distance/3.2,.85,2.4);panel.scale.setScalar(scale);
- panel.position.copy(center).addScaledVector(right,width/2+.86*scale+.24).addScaledVector(toward,.15);panel.position.y=Math.max(.85*scale,center.y+size.y*.15);panel.lookAt(viewerPosition);
+ const width=Math.abs(right.x)*size.x+Math.abs(right.z)*size.z;const distance=center.distanceTo(viewerPosition),scale=T.MathUtils.clamp(distance/3.2,.58,2.0);panel.scale.setScalar(scale);panel.material.depthTest=false;panel.material.depthWrite=false;
+ panel.position.copy(center).addScaledVector(right,width/2+.86*scale+.24).addScaledVector(toward,.15);panel.position.y=Math.max(viewerPosition.y, .617*scale+.65);panel.lookAt(new T.Vector3(viewerPosition.x,panel.position.y,viewerPosition.z));
  const start=center.clone().addScaledVector(right,width*.38);start.y=center.y+size.y*.2;const end=new T.Vector3(-.81,0,0).applyMatrix4(panel.matrixWorld);panel.updateMatrixWorld(true);end.set(-.81,0,0).applyMatrix4(panel.matrixWorld);
  anchorDot.position.copy(start);leader.geometry.attributes.position.setXYZ(0,start.x,start.y,start.z);leader.geometry.attributes.position.setXYZ(1,end.x,end.y,end.z);leader.geometry.attributes.position.needsUpdate=true;leader.geometry.computeBoundingSphere();setImmersiveConnector(true);
 }
 let viewerPosition=new T.Vector3(0,1.65,0),viewerOrientation=new T.Quaternion(),needsPosition=false;
 function positionMenu(){
  if(!xrSession)return;
+ lastMenuViewer.copy(viewerPosition);
  forward.set(0,0,-1).applyQuaternion(viewerOrientation);forward.y=0;if(forward.lengthSq()<.01)forward.set(0,0,-1);forward.normalize();const side=new T.Vector3().crossVectors(forward,new T.Vector3(0,1,0)).normalize();
  const offset=[1.05,-1.05,0][panelPosition];const focus=viewerPosition.clone().addScaledVector(forward,2.1).addScaledVector(side,offset);
- if(ar){panel.position.copy(focus);panel.position.y=viewerPosition.y-.14;panel.lookAt(viewerPosition);menu.position.copy(panel.position);menu.position.y+=.77;}else{mapPanel.position.copy(focus);mapPanel.position.y=viewerPosition.y+.13;mapPanel.lookAt(viewerPosition);menu.position.copy(mapPanel.position);menu.position.y+=.48;positionAnimalPanel();}menu.lookAt(viewerPosition);
+ if(ar){panel.position.copy(focus);panel.position.y=viewerPosition.y-.14;panel.lookAt(viewerPosition);menu.position.copy(panel.position);menu.position.y+=.77;}else{mapPanel.position.copy(focus);mapPanel.position.y=viewerPosition.y+.48;mapPanel.lookAt(viewerPosition);menu.position.copy(mapPanel.position);menu.position.y+=.48;positionAnimalPanel();}menu.lookAt(viewerPosition);
 }
 function hitUI(controller){
  tmpMat.identity().extractRotation(controller.matrixWorld);ray.ray.origin.setFromMatrixPosition(controller.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpMat);
@@ -343,14 +442,26 @@ function updateDwell(pointed,time,pointer=null){
  }
  return false;
 }
+function desktopTarget(){
+ ray.setFromCamera(new T.Vector2(0,0),camera);
+ const hits=ray.intersectObjects([panel].filter(o=>o?.visible),false);
+ if(hits.length){const h=hits[0],d=h.object.userData,x=h.uv.x*d.c.width,y=(1-h.uv.y)*d.c.height;return {ui:true,button:d.buttons.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)};}
+ return {animal:pickExhibit(ray,worldEntries)?.entry.animal.id||''};
+}
+function desktopInteract(){if(!ready||videoOpen)return;const hit=desktopTarget();if(hit.button){hit.button.action();menuDirty=true;feedback();}else if(hit.animal){selectWorldAnimal(hit.animal);feedback();}}
+function desktopExpedition(){
+ if(!ready)return;positionAnimalPanel();const hit=desktopTarget();const key=hit.button?.key||'';if(key!==hoverKey){hoverKey=key;menuDirty=true;}
+ if(!hit.ui)updateDwell(hit.animal||'',clockSeconds);else hoveredId='';
+ $('crosshair').classList.toggle('target',!!(hit.animal||hit.button));if(menuDirty)drawUI();
+}
 function frame(time,xrFrame){
  const dt=Math.min(.05,(time-lastFrame)/1000||0);lastFrame=time;clockSeconds+=dt;
- if(!xrSession){controls.update();if(!ar)updatePreviewUI();}
+ if(!xrSession){if(walkMode)desktopWalk(dt);else controls.update();if(!ar){updatePreviewUI();if(walkMode)desktopExpedition();}}
  if(environment?.userData.animate)environment.userData.animate(clockSeconds);
  if(animationMixer)animationMixer.update(dt);
  if(xrSession&&xrFrame){
   const space=renderer.xr.getReferenceSpace(),pose=space&&xrFrame.getViewerPose(space);
-  if(pose){const {position,orientation}=pose.transform;viewerPosition.set(position.x,position.y,position.z);viewerOrientation.set(orientation.x,orientation.y,orientation.z,orientation.w);if(needsPosition){positionMenu();needsPosition=false;}}
+  if(pose){const {position,orientation}=pose.transform;viewerPosition.set(position.x,position.y,position.z);viewerOrientation.set(orientation.x,orientation.y,orientation.z,orientation.w);if(needsPosition||(!ar&&lastMenuViewer.distanceTo(viewerPosition)>.85)){positionMenu();needsPosition=false;}}
   if(ar&&hitSource&&!placed&&ready&&space){
    const hits=xrFrame.getHitTestResults(hitSource);reticle.visible=false;
    if(hits.length){const p=hits[0].getPose(space);if(p&&p.transform.matrix[5]>.78){reticle.matrix.fromArray(p.transform.matrix);reticle.matrixWorldNeedsUpdate=true;reticle.visible=true;}}
@@ -366,7 +477,7 @@ function frame(time,xrFrame){
    }
    c.userData.laser.scale.z=distance;
   }
-  if(!ar){updateDwell(pointed,clockSeconds,pointer);positionAnimalPanel();if(clockSeconds-mapTick>.2){mapTick=clockSeconds;drawMap();}}
+  if(!ar){xrWalk(dt);updateDwell(pointed,clockSeconds,pointer);positionAnimalPanel();if(clockSeconds-mapTick>.2){mapTick=clockSeconds;drawMap();}}
   if(hover!==hoverKey){hoverKey=hover;menuDirty=true;}
   if(pressedKey&&clockSeconds>pressedUntil){pressedKey='';menuDirty=true;}if(menuDirty)drawUI();
  }
@@ -381,8 +492,8 @@ async function startXR(){
  try{
   // Request in the actual button click, preserving browser user activation.
   session=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',ar?{requiredFeatures:['hit-test'],optionalFeatures:['local-floor','hand-tracking']}:{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor','hand-tracking']});
-  stopCamera();closeStory();xrSession=session;session.addEventListener('end',endXR,{once:true});renderer.xr.setReferenceSpaceType(ar?'local':'local-floor');
-  await renderer.xr.setSession(session);controls.enabled=false;document.body.classList.add('immersive');
+  stopCamera();closeStory();if(walkMode)setWalkMode(false);walkMode=false;walkKeys.clear();if(!ar){setCleanView(false);$('walk').setAttribute('aria-pressed','false');$('walk-hint').hidden=true;}xrSession=session;session.addEventListener('end',endXR,{once:true});renderer.xr.setReferenceSpaceType(ar?'local':'local-floor');
+  await renderer.xr.setSession(session);if(!ar){baseVRSpace=renderer.xr.getReferenceSpace();resetVRWalk();}controls.enabled=false;document.body.classList.add('immersive');
   menuVisible=ar;panelPosition=0;panelTab='help';menu.visible=true;panel.visible=ar;closedDwellId='';previewConnector(false);setImmersiveConnector(false);if(!ar){mapVisible=true;mapPanel.visible=true;}hoveredId=dwellId=lastDwellId='';needsPosition=true;menuDirty=true;
   if(ar){scene.background=null;scene.fog=null;scene.getObjectByName('preview-grid').visible=false;animalRoot.visible=false;placed=false;const viewer=await session.requestReferenceSpace('viewer');hitSource=await session.requestHitTestSource({space:viewer});}
   else setVRAnimal();
@@ -391,7 +502,7 @@ async function startXR(){
 }
 function endXR(){
  const documentary=pendingDocumentary;pendingDocumentary=false;
- try{hitSource?.cancel()}catch{}hitSource=null;xrSession=null;animalHover=false;hoveredId=dwellId=lastDwellId='';closeStory();stopCall();document.body.classList.remove('immersive');menu.visible=panel.visible=reticle.visible=false;if(!ar){mapPanel.visible=leader.visible=anchorDot.visible=false;}controls.enabled=true;placed=!ar&&ready;
+ try{hitSource?.cancel()}catch{}hitSource=null;renderer.xr.setReferenceSpace(null);baseVRSpace=null;walkOffset.set(0,0,0);walkKeys.clear();xrSession=null;animalHover=false;hoveredId=dwellId=lastDwellId='';closeStory();stopCall();document.body.classList.remove('immersive');menu.visible=panel.visible=reticle.visible=false;if(!ar){mapPanel.visible=leader.visible=anchorDot.visible=false;}controls.enabled=true;placed=!ar&&ready;
  if(ar){animalRoot.position.set(0,0,0);animalRoot.rotation.set(0,0,0);animalRoot.visible=ready;scene.background=new T.Color('#c4ceb6');scene.getObjectByName('preview-grid').visible=true;}
  resetCamera();if(exitToWebsite){exitToWebsite=false;location.href=$('back').href;return;}
  if(documentary){showDocumentary(true);return;}
@@ -408,10 +519,12 @@ function stopCamera(){
 function showSafety(action){pending=action;$('confirm-enter').textContent=action==='camera'?tr('Allow camera','السماح بالكاميرا'):action==='help'?tr('Done','تم'):tr('I’m ready — enter','أنا مستعد — دخول');$('safety-dialog').showModal();}
 $('confirm-enter').onclick=()=>{$('safety-dialog').close();if(pending==='xr')startXR();else if(pending==='camera')startCamera();};
 $('cancel-safety').onclick=()=>$('safety-dialog').close();$('safety').onclick=()=>showSafety('help');$('enter').onclick=()=>showSafety('xr');
+if(quickLook)quickLook.addEventListener('click',e=>{if(nativeAssetPending){e.preventDefault();note('Preparing the AR model. Please try again in a moment.','جاري تجهيز النموذج، حاول مجدداً بعد لحظات.');return;}stopCall();stopCamera();});
 $('camera').hidden=!ar;$('camera').onclick=()=>showSafety('camera');$('exit-camera').onclick=stopCamera;
 $('placement').onclick=()=>{if(!ready)return;placed=true;animalRoot.visible=true;feedback(null,true);note('Placed in camera preview — screen-relative only.','تم الوضع في معاينة الكاميرا فقط.');};
 $('habitat-label').hidden=ar;$('habitat').onchange=e=>chooseHabitat(e.target.value);$('animal').onchange=e=>chooseAnimal(e.target.value);
 $('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('retry').onclick=()=>animalRoot?loadAnimal():location.reload();
+if(!ar){$('walk').onclick=()=>setWalkMode(!walkMode);$('clean-view').onclick=()=>setCleanView(!cleanView);$('expedition-exit').onclick=()=>setWalkMode(false);$('expedition-fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});};$('expedition-habitat').onclick=()=>{const keys=Object.keys(habitats);chooseHabitat(keys[(keys.indexOf(habitat)+1)%keys.length]);};$('expedition-map').onclick=()=>{mapVisible=!mapVisible;document.body.classList.toggle('expedition-map-hidden',!mapVisible);};}
 $('reset').onclick=()=>{resetCamera();feedback();};$('sound').onclick=()=>{toggleSound();feedback();};$('animal-sound').onclick=toggleCall;
 $('language').onclick=()=>{lang=lang==='en'?'ar':'en';save('giza-language',lang);sync();};
 if(matchMedia('(max-width:720px)').matches){$('detail').hidden=true;$('show-panel').hidden=false;}
@@ -419,8 +532,9 @@ $('hide-panel').onclick=()=>{$('detail').hidden=true;$('show-panel').hidden=fals
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===b));$('information').textContent=field(tab);feedback();});
 $('watch').onclick=openStory;$('close-video').onclick=closeStory;$('video-dialog').addEventListener('close',closeStory);
 $('resume-xr').onclick=()=>{closeStory();startXR();};
-window.addEventListener('pagehide',()=>{stream?.getTracks().forEach(t=>t.stop());xrSession?.end().catch(()=>{});docFrame.src='about:blank';stopCall();});
-if(query.has('debug'))window.xrInspect=()=>({habitat,animal:animal.id,ready,arSize:arSize?.toArray(),arBounds:ar&&ready?{min:animalBounds.min.toArray(),max:animalBounds.max.toArray()}:null,world:[...worldEntries.values()].map(e=>({id:e.animal.id,position:e.root.position.toArray(),size:e.bounds.getSize(new T.Vector3()).toArray(),localSize:e.size.toArray(),minY:e.bounds.min.y,meshes: (()=>{let n=0;e.model.traverse(o=>{if(o.isMesh)n++;});return n;})(),screen:e.bounds.getCenter(new T.Vector3()).project(camera).toArray()})),drawCalls:renderer?.info.render.calls});
+window.addEventListener('pagehide',()=>{nativeAbort?.abort();stream?.getTracks().forEach(t=>t.stop());xrSession?.end().catch(()=>{});docFrame.src='about:blank';stopCall();});
+if(!ar)document.addEventListener('pointerlockchange',()=>{walkKeys.clear();document.body.classList.toggle('mouse-locked',document.pointerLockElement===renderer?.domElement);});
+if(query.has('debug'))window.xrInspect=()=>({cameraPosition:camera.position.toArray(),walkMode,cleanView,habitat,animal:animal.id,ready,arSize:arSize?.toArray(),arBounds:ar&&ready?{min:animalBounds.min.toArray(),max:animalBounds.max.toArray()}:null,world:[...worldEntries.values()].map(e=>({id:e.animal.id,position:e.root.position.toArray(),size:e.bounds.getSize(new T.Vector3()).toArray(),localSize:e.size.toArray(),minY:e.bounds.min.y,meshes: (()=>{let n=0;e.model.traverse(o=>{if(o.isMesh)n++;});return n;})(),screen:e.bounds.getCenter(new T.Vector3()).project(camera).toArray()})),drawCalls:renderer?.info.render.calls});
 if(query.has('debug'))window.xrTestAim=(x,y,t)=>{
  ray.setFromCamera(new T.Vector2(x,y),camera);
  const hit=pickExhibit(ray,worldEntries);return updateDwell(hit?.entry.animal.id||'',t);
@@ -431,5 +545,17 @@ if(query.has('debug')&&!ar)window.xrTestPanel=()=>{
  const closed=[panel.visible,leader.visible,anchorDot.visible];const blocked=updateDwell(animal.id,100);
  return {opened,closed,blocked};
 };
+if(query.has('debug')&&!ar)window.xrTestLocomotion=()=>{
+ const oldSession=xrSession,oldBase=baseVRSpace,oldCustom=renderer.xr.getReferenceSpace(),oldViewer=viewerPosition.clone(),oldOrientation=viewerOrientation.clone(),oldOffset=walkOffset.clone(),oldKeys=walkKeys;
+ const oldRigid=window.XRRigidTransform;let applied=null;
+ try{
+  if(!oldRigid)window.XRRigidTransform=class{constructor(p){this.position=p;}};
+  baseVRSpace={getOffsetReferenceSpace(transform){applied=[transform.position.x,transform.position.y,transform.position.z];return this;}};
+  xrSession={inputSources:[{handedness:'left',gamepad:{axes:[0,0,0,-1]}}]};walkKeys=new Set();walkOffset.set(0,0,0);viewerPosition.set(0,1.65,0);viewerOrientation.identity();
+  xrWalk(.05);return {viewerTranslation:walkOffset.toArray(),referenceOrigin:applied};
+ }finally{
+  xrSession=oldSession;baseVRSpace=oldBase;renderer.xr.setReferenceSpace(oldCustom);viewerPosition.copy(oldViewer);viewerOrientation.copy(oldOrientation);walkOffset.copy(oldOffset);walkKeys=oldKeys;if(!oldRigid)delete window.XRRigidTransform;
+ }
+};
 window.xrBooted=true;
-try{init();sync();loadAnimal();if(navigator.xr)navigator.xr.isSessionSupported(ar?'immersive-ar':'immersive-vr').then(v=>{support=v;sync()}).catch(()=>{});}catch(e){console.error(e);fail(tr('Unable to start the 3D engine. Check WebGL support.','تعذر تشغيل محرك العرض ثلاثي الأبعاد.'));}
+try{sync();init();loadAnimal();if(navigator.xr)navigator.xr.isSessionSupported(ar?'immersive-ar':'immersive-vr').then(v=>{support=v;sync()}).catch(()=>{});}catch(e){console.error(e);fail(tr('Unable to start the 3D engine. Check WebGL support.','تعذر تشغيل محرك العرض ثلاثي الأبعاد.'));}

@@ -169,11 +169,12 @@ const animals = [
                    class="nav-booking-cta"
                    aria-label="Book your visit">
 
-                    <span data-en="BOOK TICKETS"
+                    <span class="nav-booking-full" data-en="BOOK TICKETS"
                           data-ar="احجز تذكرتك"
                           dir="auto">
                         BOOK TICKETS
                     </span>
+                    <span class="nav-booking-short" data-en="BOOK" data-ar="احجز" dir="auto">BOOK</span>
 
                     ${icons.arrow}
 
@@ -412,8 +413,9 @@ function updateActiveLinks() {
             );
         });
 
-        languageButton.textContent =
-            language === "en" ? "العربية" : "English";
+        languageButton.innerHTML = language === "en"
+            ? '<span class="nav-lang-full">العربية</span><span class="nav-lang-short" aria-hidden="true">ع</span>'
+            : '<span class="nav-lang-full">English</span><span class="nav-lang-short" aria-hidden="true">EN</span>';
 
         languageButton.setAttribute(
             "lang",
@@ -437,6 +439,8 @@ function updateActiveLinks() {
         header.querySelector(".nav-shell").setAttribute("dir", "ltr");
         header.querySelector(".desktop-nav").setAttribute("dir", "ltr");
         header.querySelector(".nav-actions").setAttribute("dir", "ltr");
+        header.querySelector(".drawer-panel").setAttribute("dir", language === "ar" ? "rtl" : "ltr");
+        header.querySelector(".nav-booking-cta").setAttribute("aria-label", language === "ar" ? "احجز زيارتك" : "Book your visit");
 
         try {
             localStorage.setItem("giza-language", language);

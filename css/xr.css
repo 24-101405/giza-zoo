@@ -38,3 +38,35 @@ body[data-kind="vr"] .detail{z-index:4;width:min(280px,36vw);max-height:calc(100
 #preview-leader[hidden]{display:none!important}
 body[data-kind="vr"] #show-panel{z-index:4;top:calc(28px + min(165px,20.2vw))}
 @media(max-width:720px){body[data-kind="vr"] #show-panel{top:8px;right:8px}}
+
+/* Quick Look native iOS launch, with a single image child required by Safari. */
+.quick-look {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;flex:1;padding:7px 10px;background:#263b24;color:#f6f3e9;border:1px solid #263b24;border-radius:3px;text-align:center;font-weight:700;font-size:13px}
+.quick-look img {width:25px;height:25px;object-fit:cover;border-radius:2px}
+.quick-look::after {content:attr(data-caption)}
+.quick-look:hover,.quick-look:focus-visible {background:#778642;color:white}
+.walk-hint {position:absolute;bottom:72px;left:50%;transform:translateX(-50%);padding:8px 13px;background:#263b24;color:#f6f3e9;border:1px solid #ddb75c;text-align:center;font-size:12px;max-width:90vw;pointer-events:none}
+body.clean-view .intro,body.clean-view #preview-map {display:none!important}
+body.clean-view .toolbar {opacity:.92}
+body.clean-view #show-panel {top:8px!important}
+body[data-kind=vr] #walk[aria-pressed=true],body[data-kind=vr] #clean-view[aria-pressed=true]{background:#778642;color:#fff}
+@media(max-width:720px){.quick-look{min-height:36px;font-size:12px;padding:6px;gap:4px}.quick-look img{width:21px;height:21px}.walk-hint{bottom:105px}.toolbar{flex-wrap:wrap;justify-content:center;width:max-content;max-width:98vw}}
+
+body.clean-view #walk-hint{display:none!important}
+
+.quick-look[aria-disabled=true]{opacity:.65;cursor:wait}
+
+/* First-person expedition: the same world-space field notes as WebXR. */
+#crosshair,.expedition-controls{display:none}
+body.desktop-expedition .topbar,body.desktop-expedition .intro,body.desktop-expedition .detail,body.desktop-expedition .toolbar,body.desktop-expedition #show-panel,body.desktop-expedition #preview-leader{display:none!important}
+body.desktop-expedition .overlay{inset:0;pointer-events:none}
+body.desktop-expedition #crosshair{display:block;position:absolute;left:50%;top:50%;width:12px;height:12px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px #000;pointer-events:none}
+body.desktop-expedition #crosshair.target{border-color:#ddb75c;background:#ddb75c55}
+body.desktop-expedition .expedition-controls{display:flex;position:absolute;top:18px;left:18px;gap:6px;pointer-events:auto;flex-wrap:wrap;max-width:55vw}
+body.desktop-expedition .expedition-controls button{background:#263b24e8;color:#f6f3e9;border:1px solid #e7d9bf80;min-height:34px;padding:6px 10px;font-size:12px}
+body.desktop-expedition #preview-map{width:min(210px,24vw);top:18px;right:18px;bottom:auto;pointer-events:auto}
+body.desktop-expedition .walk-hint{bottom:18px;opacity:.9}
+body.desktop-expedition.mouse-locked .walk-hint{opacity:.55}
+body.desktop-expedition.expedition-map-hidden #preview-map,body.desktop-expedition.clean-view .expedition-controls,body.desktop-expedition.clean-view #walk-hint{display:none!important}
+
+body.desktop-expedition[data-kind="vr"] #preview-map{top:18px;right:18px;bottom:auto;width:min(210px,24vw)}
+body.desktop-expedition .loading button{pointer-events:auto}

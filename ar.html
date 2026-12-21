@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wild by Nature | XR Expedition</title>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/xr.css?v=6">
+<link rel="stylesheet" href="css/xr.css?v=7">
 <script type="importmap">{"imports":{"three":"./js/xr/vendor/three.module.js"}}</script>
 </head>
 <body data-kind="ar">
@@ -24,6 +24,7 @@
 <label><span data-en="Animal" data-ar="الحيوان">Animal</span> <select id="animal"></select></label>
 <div class="actions">
 <button class="primary" id="enter" disabled>Enter XR</button>
+<a id="quick-look" class="quick-look" rel="ar" href="assets/ar/lion.usdz#allowsContentScaling=0" hidden><img src="assets/images/image-125.webp" alt="View animal in AR"></a>
 <button id="camera" hidden data-en="Camera preview" data-ar="معاينة الكاميرا">Camera preview</button>
 </div>
 <p class="hint" id="compatibility" role="status">Checking device support…</p>
@@ -59,6 +60,6 @@
  <div class="actions"><a id="open-youtube" class="doc-link" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ar="شاهد على يوتيوب">Watch on YouTube</a><button id="resume-xr" class="primary" hidden data-en="Return to XR" data-ar="العودة إلى الواقع الغامر">Return to XR</button></div>
 </dialog>
 <audio id="animal-call" preload="none"></audio>
-<script type="module" src="js/xr/main.js?v=6"></script>
+<script type="module" src="js/xr/main.js?v=7"></script>
 <script>setTimeout(()=>{if(!window.xrBooted){document.getElementById('load-message').textContent='The 3D engine could not start. Reload this page from a web server (not file://).';document.getElementById('retry').hidden=false;document.getElementById('retry').onclick=()=>location.reload();}},12000);</script>
 </body></html>
