@@ -1,0 +1,4 @@
+# Apple Quick Look requires the USDZ MIME type for direct Safari handoff.
+<IfModule mod_mime.c>
+    AddType model/vnd.usdz+zip .usdz
+</IfModule>
